@@ -55,3 +55,25 @@ To help reduce the surface are of the core of CocosSharp, we have moved various 
 # Coloring
 
 Coloring has been folded into CCNode, eliminating various bugs that existed in half-implemented interfaces.
+
+# Events and Listeners
+
+Events and Listeners have been rewritten from the original Delegate approach.  There were problems originating from the fact that Listeners could be delivered out of sequence.  With the incorporation of the event dispatching mechanism the events are now delivered in the order of the Scene Graph hierarchy using the node's Local and Global z-order.
+
+Delivered Events:
+- CCEventListenerTouch - responds to touch events
+- CCEventListenerKeyboard - responds to keyboard events
+- CCEventListenerAcceleration - reponds to accelerometer events
+- CCEventListenMouse - responds to mouse events
+- CCEventListenerCustom - responds to custom events
+- CCEventListenerGamePad - responds to game pad events
+
+Director generated custom events:
+- After Update
+- After Visit
+- After Draw
+- After Projection Change
+
+Two type of Event Dispatching
+- Scene Graph
+- Fixed Priority
