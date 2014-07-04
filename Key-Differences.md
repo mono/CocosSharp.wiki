@@ -65,8 +65,9 @@ Delivered Events:
 - CCEventListenerKeyboard - responds to keyboard events
 - CCEventListenerAcceleration - reponds to accelerometer events
 - CCEventListenMouse - responds to mouse events
-- CCEventListenerCustom - responds to custom events
 - CCEventListenerGamePad - responds to game pad events
+- CCEventListenerCustom - responds to custom events
+
 
 Director generated custom events:
 - After Update
