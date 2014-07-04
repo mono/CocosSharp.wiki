@@ -3,7 +3,7 @@ CocosSharp is a 2D game and visualization framework for C#, F# and .NET develope
 # Cross Platform - and Convenient
 
 CocosSharp is a cross platform library which is powered by
-the [MonoGame](http://www.monogame.net) engine and out of the box supports Android, iOS, Ouya, Mac, Windows and Windows Phone.
+the [MonoGame](http://www.monogame.net) engine and out of the box supports Android, iOS, Ouya, Mac, Windows Desktop, Windows RT and Windows Phone.
 
 CocosSharp is distributed as a NuGet package, which makes it convenient to use from both Visual Studio and Xamarin Studio with little effort.  
 
