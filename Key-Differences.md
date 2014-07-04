@@ -58,7 +58,7 @@ Coloring has been folded into CCNode, eliminating various bugs that existed in h
 
 # Events and Listeners
 
-Events and Listeners have been rewritten from the original Delegate approach.  There were problems originating from the fact that Listeners could be delivered out of sequence.  With the incorporation of the event dispatching mechanism the events are now delivered in the order of the Scene Graph hierarchy using the node's Local and Global z-order.
+Events and Listeners have been rewritten from the original Delegate approach.  There were problems originating from the fact that Events could be delivered out of sequence.  With the incorporation of the event dispatching mechanism the events are now delivered in the order of the Scene Graph hierarchy using the node's Local and Global z-order.
 
 Delivered Events:
 - CCEventListenerTouch - responds to touch events
