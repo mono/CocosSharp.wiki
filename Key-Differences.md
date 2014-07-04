@@ -18,4 +18,40 @@ We opted for a simpler design.   In CocosSharp, Actions are immutable recipes th
 
 # .NET Idioms
 
-The original codebase had accumulated
+The original codebase had accumulated idioms and practices from the Objective-C, C++ and the original C# code base.   The result was an API that had a few elements of .NET, but in general surfaced APIs, naming conventions and practices that were not in line with the recommendations of the .NET Framework Design Guidelines.
+
+Some of the changes that we introduced include:
+
+* Protected members were using odd coding conventions, like having protected fields name "m_Foo", or "bEnabled".  We treat all protected members as being part of the public API, and as such, they must follow the .NET conventions for members exposed in the API.
+
+* Removed hungarian notation naming on parameters:  since parameters are part of the consumable API in C# (named parameters), we removed this oddity from the API (for example: void SetStatus (bool bEnabled)).
+
+* In many places, code used protected fields and public properties surfacing the fields.  We have now opted for C#'s automatic property implementation and visibility qualifiers where appropriate on the properties.
+
+* Use C# constructors to initialize objects, and ensure proper chains of initialization.   We got rid of the legacy set of methods from the Objective-C port that included several instances of the "initWith.." idiom, which could lead to half-constructed objects.  We now let the compiler do the heavy lifting and ensure that objects are properly constructed and initialized.
+
+# Global State
+
+One of the design decisions going back to Cocos2D was to have a singleton director object.  While this works for applications whose sole purpose is being a single game, this poses problems when you consider having different parts of the applications host CocosSharp content (perhaps at different points in time, or perhaps having two windows on the Mac, each running an independent surface).
+
+We have changed the design to not depend on this singleton, and instead, you can create as many directors as you application needs.
+
+# API Surface
+
+We studied the API and reduced the API surface where possible.  We removed utility and support classes from the public API as this allows us to change the internals without breaking compatibility in the future.  By keeping the public contract smaller, we gain flexibility on what we can do internally.
+
+This helped pave the way for the Portable Class Libraries support in CocosSharp.
+
+# Portable Class Library
+
+We created a API surface area that is suitable to be a portable class library profile.  This allows developers to consume CocosSharp from Portable Library Class projects, or to add the library without any compatibility concerns to a wide variety of platforms by simply installing a NuGet package.
+
+This greatly benefits from the more compact API that is surfaced by CocosSharp.
+
+# Extensions
+
+To help reduce the surface are of the core of CocosSharp, we have moved various non-core features to a separate CocosSharp extensions module.   Those are components that developers can integrate into their projects, but the API might not be as comprehensive or as solidified as the rest of the API.
+
+# Coloring
+
+Coloring has been folded into CCNode, eliminating various bugs that existed in half-implemented interfaces.
