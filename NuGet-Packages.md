@@ -38,7 +38,7 @@
 * WP8
 
 [CocosSharp WP8](https://www.nuget.org/packages/CocosSharp.WindowsPhone8/)
-*WP8
+* WP8
 
 [CocosSharp DX](https://www.nuget.org/packages/CocosSharp.WindowsDX/)
 * Windows DX
