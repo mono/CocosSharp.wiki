@@ -17,8 +17,20 @@
 
 ### Windows
 [CocosSharp PCL](https://www.nuget.org/packages/CocosSharp.PCL.Shared/)
-PCL
-Windows DX
-iOS
-Android
+* PCL
+* Windows DX
+* iOS
+* Android
+
+[CocosSharp PCL GL](https://www.nuget.org/packages/CocosSharp.PCL.Shared.GL/)
+* PCL
+* Windows OpenGL
+* iOS
+* Android
+
+[CocosSharp PCL XNA](https://www.nuget.org/packages/CocosSharp.PCL.Shared.XNA/)
+* PCL
+* XNA
+* iOS
+* Android
 
