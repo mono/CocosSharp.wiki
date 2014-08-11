@@ -1,0 +1,12 @@
+There are a few areas where we want to continue improving the API that has been exposed.
+
+This documents the APIs that we should consider updating.
+
+# Events and CCApplication
+
+Currently CocosSharp features its own event system, but this event system can in general be replaced with a C# event.   We will review whether we can further simplify the API by moving to C# style events.
+
+# CCWindow.DefaultDirector
+
+We will add a setter method to control the director, in addition to the SetDefaultDirector(int index) method.
+
