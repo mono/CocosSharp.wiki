@@ -21,16 +21,24 @@
 * Windows DX
 * iOS
 * Android
+* WP8
 
 [CocosSharp PCL GL](https://www.nuget.org/packages/CocosSharp.PCL.Shared.GL/)
 * PCL
 * Windows OpenGL
 * iOS
 * Android
+* WP8
 
 [CocosSharp PCL XNA](https://www.nuget.org/packages/CocosSharp.PCL.Shared.XNA/)
 * PCL
 * XNA
 * iOS
 * Android
+* WP8
 
+[CocosSharp WP8](https://www.nuget.org/packages/CocosSharp.WindowsPhone8/)
+*WP8
+
+[CocosSharp DX](https://www.nuget.org/packages/CocosSharp.WindowsDX/)
+* Windows DX
