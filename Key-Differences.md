@@ -42,11 +42,13 @@ We studied the API and reduced the API surface where possible.  We removed utili
 
 This helped pave the way for the Portable Class Libraries support in CocosSharp.
 
-# Portable Class Library
+# NuGet and Portable Class Libraries
 
 We created a API surface area that is suitable to be a portable class library profile.  This allows developers to consume CocosSharp from Portable Library Class projects, or to add the library without any compatibility concerns to a wide variety of platforms by simply installing a NuGet package.
 
 This greatly benefits from the more compact API that is surfaced by CocosSharp.
+
+For more information see [NuGet Packages](https://github.com/mono/CocosSharp/wiki/NuGet-Packages)
 
 # Extensions
 
