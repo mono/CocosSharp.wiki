@@ -50,7 +50,7 @@ This greatly benefits from the more compact API that is surfaced by CocosSharp.
 
 # Extensions
 
-To help reduce the surface are of the core of CocosSharp, we have moved various non-core features to a separate CocosSharp extensions module.   Those are components that developers can integrate into their projects, but the API might not be as comprehensive or as solidified as the rest of the API.
+To help reduce the surface area of the core of CocosSharp, we have moved various non-core features to a separate CocosSharp extensions module.   Those are components that developers can integrate into their projects, but the API might not be as comprehensive or as solidified as the rest of the API.
 
 # Coloring
 
@@ -75,6 +75,6 @@ Director generated custom events:
 - After Draw
 - After Projection Change
 
-Two type of Event Dispatching
+Two types of Event Dispatching
 - Scene Graph
 - Fixed Priority
