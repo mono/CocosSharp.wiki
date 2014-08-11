@@ -2,6 +2,20 @@ CocosSharp is a new version of the venerable Cocos2D framework.   It arrived to 
 
 While we set out to build CocosSharp, we wanted to create an idiomatic version of Cocos2D for the .NET environment.   So we took Cocos2D-XNA, and we changed it in various ways.  This document describes the changes
 
+# .NET Idioms
+
+The original codebase had accumulated idioms and practices from the Objective-C, C++ and the original C# code base.   The result was an API that had a few elements of .NET, but in general surfaced APIs, naming conventions and practices that were not in line with the recommendations of the .NET Framework Design Guidelines.
+
+Some of the changes that we introduced include:
+
+* Protected members were using odd coding conventions, like having protected fields name "m_Foo", or "bEnabled".  We treat all protected members as being part of the public API, and as such, they must follow the .NET conventions for members exposed in the API.
+
+* Removed hungarian notation naming on parameters:  since parameters are part of the consumable API in C# (named parameters), we removed this oddity from the API (for example: void SetStatus (bool bEnabled)).
+
+* In many places, code used protected fields and public properties surfacing the fields.  We have now opted for C#'s automatic property implementation and visibility qualifiers where appropriate on the properties.
+
+* Use C# constructors to initialize objects, and ensure proper chains of initialization.   We got rid of the legacy set of methods from the Objective-C port that included several instances of the "initWith.." idiom, which could lead to half-constructed objects.  We now let the compiler do the heavy lifting and ensure that objects are properly constructed and initialized.
+
 # Global State
 
 One of the design decisions going back to Cocos2D was to have a singleton director object.  While this works for applications whose sole purpose is being a single game, this poses problems when you consider having different parts of the applications host CocosSharp content (perhaps at different points in time, or perhaps having two windows on the Mac, each running an independent surface).
@@ -21,20 +35,6 @@ Internally, things were a lot worse.  The copying idioms that had been accumulat
 The code was messy, hard to debug, and hard to follow.
 
 We opted for a simpler design.   In CocosSharp, Actions are immutable recipes that describe an intent.  They might describe the movement from point A to point B, but would never maintain the state of the object while it is moving from those two points.   Instead, we made it so that Action objects create ActionState objects upon the action being initiated.   These ActionState objects are transient, created on demand, and they are the only ones that track the state of the nodes that they affect.   Actions themselves are immutable objects, and can easily be shared, and the entire notion of copying has been eliminated.
-
-# .NET Idioms
-
-The original codebase had accumulated idioms and practices from the Objective-C, C++ and the original C# code base.   The result was an API that had a few elements of .NET, but in general surfaced APIs, naming conventions and practices that were not in line with the recommendations of the .NET Framework Design Guidelines.
-
-Some of the changes that we introduced include:
-
-* Protected members were using odd coding conventions, like having protected fields name "m_Foo", or "bEnabled".  We treat all protected members as being part of the public API, and as such, they must follow the .NET conventions for members exposed in the API.
-
-* Removed hungarian notation naming on parameters:  since parameters are part of the consumable API in C# (named parameters), we removed this oddity from the API (for example: void SetStatus (bool bEnabled)).
-
-* In many places, code used protected fields and public properties surfacing the fields.  We have now opted for C#'s automatic property implementation and visibility qualifiers where appropriate on the properties.
-
-* Use C# constructors to initialize objects, and ensure proper chains of initialization.   We got rid of the legacy set of methods from the Objective-C port that included several instances of the "initWith.." idiom, which could lead to half-constructed objects.  We now let the compiler do the heavy lifting and ensure that objects are properly constructed and initialized.
 
 # API Surface
 
