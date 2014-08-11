@@ -2,6 +2,12 @@ CocosSharp is a new version of the venerable Cocos2D framework.   It arrived to 
 
 While we set out to build CocosSharp, we wanted to create an idiomatic version of Cocos2D for the .NET environment.   So we took Cocos2D-XNA, and we changed it in various ways.  This document describes the changes
 
+# Global State
+
+One of the design decisions going back to Cocos2D was to have a singleton director object.  While this works for applications whose sole purpose is being a single game, this poses problems when you consider having different parts of the applications host CocosSharp content (perhaps at different points in time, or perhaps having two windows on the Mac, each running an independent surface).
+
+We have changed the design to not depend on this singleton, and instead, you can create as many directors as you application needs.
+
 # Actions as Immutable Recipes
 
 Some of the code that we had inherited from Cocos2D was a model where Actions were objects that described changes to nodes on a scene.   These objects were instantiated and would both be a recipe as well as being the state keepers of the action as it progressed.
@@ -29,12 +35,6 @@ Some of the changes that we introduced include:
 * In many places, code used protected fields and public properties surfacing the fields.  We have now opted for C#'s automatic property implementation and visibility qualifiers where appropriate on the properties.
 
 * Use C# constructors to initialize objects, and ensure proper chains of initialization.   We got rid of the legacy set of methods from the Objective-C port that included several instances of the "initWith.." idiom, which could lead to half-constructed objects.  We now let the compiler do the heavy lifting and ensure that objects are properly constructed and initialized.
-
-# Global State
-
-One of the design decisions going back to Cocos2D was to have a singleton director object.  While this works for applications whose sole purpose is being a single game, this poses problems when you consider having different parts of the applications host CocosSharp content (perhaps at different points in time, or perhaps having two windows on the Mac, each running an independent surface).
-
-We have changed the design to not depend on this singleton, and instead, you can create as many directors as you application needs.
 
 # API Surface
 
