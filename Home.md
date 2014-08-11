@@ -1,5 +1,9 @@
 CocosSharp is a 2D game and visualization framework for C#, F# and .NET developers that works across a wide spectrum of platforms. 
 
+Some pages here:
+
+* [KeyDifferences](Key-Differences)
+
 # Cross Platform - and Convenient
 
 CocosSharp is a cross platform library which is powered by
