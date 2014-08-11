@@ -6,12 +6,11 @@ So you need to choose if you want to use low-level features with Shared Projects
 
 # Platform Specific Libraries
 
-If you are using Shared Projects for sharing code, or you need to access low level features, you get a wider range of options, and you should include the NuGet for a specific platform on your containing package.
+If you are using Shared Projects for sharing code, or you need to access low level features, you get a wider range of options.   What you would do is include the specific NuGet package on your top-level project and then your code in your toplevel project, or on any Shared Projects would be able to access the entire API.
 
-These are the options available:
+These are the packages available:
 
 [CocosSharp for Mac](https://www.nuget.org/packages/CocosSharp.MacOS/)
-* Mac package
 
 [CocosSharp for Android](https://www.nuget.org/packages/CocosSharp.Android/)
 
@@ -24,6 +23,10 @@ These are the options available:
 [CocosSharp Windows RT](https://www.nuget.org/packages/CocosSharp.Windows8/1.0.0)
 
 # 100% Portable Class Library
+
+The Portable Class Library approach is suited for developers that are creating Portable Class Libraries on top of CocosSharp, or developers interested in keeping all their shared logic in a Portable Class Library Project.
+
+CocosSharp features multiple backends to render, and these are deeply tied to the implementation.
 
 NuGet does not really offer an option to select the kind of backend to use with your package, so when it comes to the backend, we had to split the PCL offerings for the .NET 4.0/.NET 4.5 profile that best matches your deployment target.
 
