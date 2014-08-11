@@ -11,7 +11,14 @@
 * Android 
 
 ### Mac and Windows
-*[CocosSharp for Android](https://www.nuget.org/packages/CocosSharp.Android/)
-*[CocosSharp for iOS](https://www.nuget.org/packages/CocosSharp.iOS/)
+[CocosSharp for Android](https://www.nuget.org/packages/CocosSharp.Android/)
+
+[CocosSharp for iOS](https://www.nuget.org/packages/CocosSharp.iOS/)
 
 ### Windows
+[CocosSharp PCL](https://www.nuget.org/packages/CocosSharp.PCL.Shared/)
+PCL
+Windows DX
+iOS
+Android
+
