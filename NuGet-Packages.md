@@ -42,3 +42,6 @@
 
 [CocosSharp DX](https://www.nuget.org/packages/CocosSharp.WindowsDX/)
 * Windows DX
+
+[CocosSharp Windows RT](https://www.nuget.org/packages/CocosSharp.Windows8/1.0.0)
+* Windows RT
