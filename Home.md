@@ -7,7 +7,7 @@ To go in-depth:
 * [Samples](Samples)
 * [Future API Improvements](API Improvements)
 
-# Cross Platform - and Convenient
+## Cross Platform - and Convenient
 
 CocosSharp is a cross platform library which is powered by
 the [MonoGame](http://www.monogame.net) engine and out of the box supports Android, iOS, Ouya, Mac, Windows Desktop, Windows RT and Windows Phone.
