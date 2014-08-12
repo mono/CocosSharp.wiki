@@ -17,8 +17,5 @@ Currently CocosSharp features its own event system, but this event system can in
 It is possible that we can just remove this class and replace it with events raised on the CCApplication.
 
 ## API Extensions
-### CCWindow.DefaultDirector
-
-We will add a setter method to control the director, in addition to the SetDefaultDirector(int index) method.
 
 
