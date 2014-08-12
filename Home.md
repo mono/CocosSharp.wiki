@@ -1,5 +1,7 @@
 CocosSharp is a 2D game and visualization framework for C#, F# and .NET developers that works across a wide spectrum of platforms. 
 
+You can join the discussion on the CocosSharp forums: http://forums.xamarin.com/categories/cocossharp
+
 To go in-depth:
 
 * [Key Differences with Cocos2D](Key-Differences)
