@@ -2,6 +2,10 @@ There are a few areas where we want to continue improving the API that has been 
 
 This documents the APIs that we are consider updating.
 
+## Work in Progress
+
+Support for Chipmunk physics is currently in progress.   This is being done through the ChipmunkSharp library.
+
 ## API Changes
 
 ### Events and CCApplication
