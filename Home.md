@@ -1,16 +1,23 @@
 CocosSharp is a 2D game and visualization framework for C#, F# and .NET developers that works across a wide spectrum of platforms. 
 
-You can join the discussion on the CocosSharp forums: http://forums.xamarin.com/categories/cocossharp
+## Community
+
+You can join the discussion on the CocosSharp forums at: 
+
+http://forums.xamarin.com/categories/cocossharp
 
 The project is  developed on GitHub:
 http://github.com/mono/CocosSharp
 
-To go in-depth:
+We have a chat room at irc.gnome.org on the channel #cocossharp
+
+# In Depth
 
 * [Key Differences with Cocos2D](Key-Differences)
 * [NuGet Packages](NuGet Packages)
 * [Samples](Samples)
 * [Future API Improvements](API Improvements)
+* [API Docs] (http://docs.go-mono.com/?link=N%3aCocosSharp)
 
 ## Cross Platform - and Convenient
 
