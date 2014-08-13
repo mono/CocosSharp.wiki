@@ -56,6 +56,176 @@ For more information see [NuGet Packages](https://github.com/mono/CocosSharp/wik
 
 To help reduce the surface area of the core of CocosSharp, we have moved various non-core features to a separate CocosSharp extensions module.   Those are components that developers can integrate into their projects, but the API might not be as comprehensive or as solidified as the rest of the API.
 
+# Sanitized Hierarchy
+
+We have sanitized the hierarchy in CocosSharp to allow for future expansion into multiple windows, multiple displays and even multiple views of the same elements on the screen.
+
+In the original Cocos2D family of APIs this is the hierarchy:
+
+* CCApplication (with singleton SharedApplication)
+** Initializes game
+** Handles input events
+* CCDirector (with singleton SharedDirector)
+** Handles window rendering
+** Maintains stack of CCScene objects
+* CCScene (sparse class, almost identical to CCNode)
+** Role not well defined
+* CCLayer (very similar to CCNode)
+** Introduces clipping when rendering
+* CCNode (base class for rendering an object)
+** Camera is optional
+** Camera is local, relative to the node's center
+
+In the CocosSharp model, we broke away from this design, mostly to eliminate the need for the global SharedDirector and SharedApplication, to allow for CocosSharp content to exist in multiple windows (for example a desktop application) or to display different content on different UIScreens.
+
+The model is now:
+* CCApplication (no longer a singleton, although limited to one instance when using current MonoGame)
+** Initializes game
+** Handles input events
+* CCWindow (no longer a singleton)
+** Takes over rendering (takes the role that previously was handled by CCDirector)
+* CCViewport (new!)
+** Wraps the MonoGame Viewport class
+** Adds support for multiple viewports
+* CCDirector
+** Solely responsible for maintaining a stack of CCScene objects
+** Previous tasks delegated to other classes
+* CCScene
+** Associates a group of CCNode children with a common CCWindow and a common CCViewport
+* CCLayer
+** Links a specific set of nodes to a common CCCamera
+** No longer resizable, takes on the dimensions of the viewport
+* CCNode
+** The existing workhorse
+
+# New hierarchy Use Cases
+    /* Default case
+     * 
+     * Single director/viewport
+     * Layer's camera uses default visible bounds given by window design resolution
+     * Default viewport takes up entire window screen
+     */ 
+    
+    namespace mynamespace
+    {
+        public class AppDelegate : CCApplicationDelegate
+        {
+            public override void ApplicationDidFinishLaunching(CCApplication application, CCWindow mainWindow)
+            {
+                mainWindow.SetDesignResolutionSize(960, 640, CCSceneResolutionPolicy.ShowAll);
+    
+                CCScene scene = new CCScene(mainWindow);
+                CCLayer layer = new MyLayer();
+    
+                scene.AddChild(layer);
+                sharedWindow.RunWithScene(scene);
+            }
+    }
+    
+    /* Custom camera
+     * 
+     * As above, with the exception that layer uses custom camera
+     * 
+     * 
+     */ 
+    
+    namespace mynamespace
+    {
+        public class AppDelegate : CCApplicationDelegate
+        {
+            public override void ApplicationDidFinishLaunching(CCApplication application, CCWindow mainWindow)
+            {
+                mainWindow.SetDesignResolutionSize(960, 640, CCSceneResolutionPolicy.ShowAll);
+    
+                CCScene scene = new CCScene(mainWindow);
+                CCLayer layer = new MyLayer();
+    
+                CCSize cameraVisibleBounds = new CCSize(1000, 500);
+                CCPoint3 cameraTarget = new CCPoint3(0, 0, 3);
+                CCPoint3 cameraPosition = new CCPoint3(0, 0, 100);
+                CCCamera camera = new CCCamera(cameraVisibleBounds, cameraPosition, cameraTarget);
+                
+                layer.Camera = Camera;
+    
+                scene.AddChild(layer);
+                sharedWindow.RunWithScene(scene);
+            }
+        }
+    }
+    
+    /* Custom viewport
+     * 
+     * As with the default, with the exception that the scene uses a custom viewport
+     * 
+     * 
+     */ 
+    
+    namespace mynamespace
+    {
+        public class AppDelegate : CCApplicationDelegate
+        {
+            public override void ApplicationDidFinishLaunching(CCApplication application, CCWindow mainWindow)
+            {
+                mainWindow.SetDesignResolutionSize(960, 640, CCSceneResolutionPolicy.ShowAll);
+                
+                // Specify the ratio of the screen to occupy
+                // Note: top-left corner represents origin in screen space
+                CCViewport topLeftViewport = new CCViewport(new CCRect(0.0f, 0.0f, 0.5f, 0.5f));
+    
+                CCScene scene = new CCScene(mainWindow, topLeftViewport);
+                
+                // Make sure we set custom policy, or else we to default to policy set by window
+                // i.e. CCSceneResolutionPolicy.ShowAll implies that entire screen is used
+                scene.SceneResolutionPolicy = CCSceneResolutionPolicy.Custom;
+    
+                CCLayer layer = new MyLayer();
+    
+                scene.AddChild(layer);
+                sharedWindow.RunWithScene(scene);
+            }
+        }
+    }
+    
+    
+    /* Multiple running scenes/viewport
+     * 
+     * Create multiple scene directors to have multiple running scenes
+     * 
+     * 
+     */ 
+    
+    namespace mynamespace
+    {
+        public class AppDelegate : CCApplicationDelegate
+        {
+            public override void ApplicationDidFinishLaunching(CCApplication application, CCWindow mainWindow)
+            {
+                mainWindow.SetDesignResolutionSize(960, 640, CCSceneResolutionPolicy.ShowAll);
+    
+                CCViewport topLeftViewport = new CCViewport(new CCRect(0.0f, 0.0f, 0.5f, 0.5f));
+                CCViewport topRightViewport = new CCViewport(new CCRect(0.5f, 0.0f, 0.5f, 0.5f));
+    
+                CCDirector sceneDirector1 = new CCDirector();
+                CCDirector sceneDirector2 = new CCDirector();
+    
+                CCScene scene1 = new CCScene(mainWindow, topLeftViewport, sceneDirector1);
+                scene1.SceneResolutionPolicy = CCSceneResolutionPolicy.Custom;
+    
+                CCScene scene2 = new CCScene(mainWindow, topRightViewport, sceneDirector2);
+                scene2.SceneResolutionPolicy = CCSceneResolutionPolicy.Custom;
+    
+                CCLayer layer1 = new MyLayer();
+                CCLayer layer2 = new MyLayer2();
+    
+                scene1.AddChild(layer1);
+                scene2.AddChild(layer2);
+    
+                sceneDirector1.RunWithScene(scene1);
+                sceneDirector2.RunWithScene(scene2);
+            }
+        }
+    }
+
 # Coloring
 
 Coloring has been folded into CCNode, eliminating various bugs that existed in half-implemented interfaces.
@@ -82,3 +252,4 @@ Director generated custom events:
 Two types of Event Dispatching
 - Scene Graph
 - Fixed Priority
+
