@@ -99,123 +99,112 @@ The model is now:
 ** The existing workhorse
 
 # New hierarchy Use Cases
-    /* Default case
-     * 
-     * Single director/viewport
-     * Layer's camera uses default visible bounds given by window design resolution
-     * Default viewport takes up entire window screen
-     */ 
+    // Default case
+    // 
+    // Single director/viewport Layer's camera uses default visible bounds
+    // given by window design resolution Default viewport takes up entire
+    // window screen 
+    // 
     
-    namespace mynamespace
+    public class AppDelegate : CCAppDelegate
     {
-        public class AppDelegate : CCApplicationDelegate
+        public override void AppDidFinishLaunching(CCApp app, CCWindow win)
         {
-            public override void ApplicationDidFinishLaunching(CCApplication application, CCWindow mainWindow)
-            {
-                mainWindow.SetDesignResolutionSize(960, 640, CCSceneResolutionPolicy.ShowAll);
-    
-                CCScene scene = new CCScene(mainWindow);
-                CCLayer layer = new MyLayer();
-    
-                scene.AddChild(layer);
-                sharedWindow.RunWithScene(scene);
-            }
-    }
-    
-    /* Custom camera
-     * 
-     * As above, with the exception that layer uses custom camera
-     * 
-     * 
-     */ 
-    
-    namespace mynamespace
+            win.SetDesignResolutionSize(
+	    	960, 640, CCSceneResolutionPolicy.ShowAll);
+
+            var scene = new CCScene(win);
+            var layer = new MyLayer();
+
+            scene.AddChild(layer);
+            sharedWindow.RunWithScene(scene);
+        }
+
+    // Custom camera
+    // 
+    // As above, with the exception that layer uses custom camera
+
+    public class AppDelegate : CCAppDelegate
     {
-        public class AppDelegate : CCApplicationDelegate
+        public override void AppDidFinishLaunching(CCApp app, CCWindow win)
         {
-            public override void ApplicationDidFinishLaunching(CCApplication application, CCWindow mainWindow)
-            {
-                mainWindow.SetDesignResolutionSize(960, 640, CCSceneResolutionPolicy.ShowAll);
-    
-                CCScene scene = new CCScene(mainWindow);
-                CCLayer layer = new MyLayer();
-    
-                CCSize cameraVisibleBounds = new CCSize(1000, 500);
-                CCPoint3 cameraTarget = new CCPoint3(0, 0, 3);
-                CCPoint3 cameraPosition = new CCPoint3(0, 0, 100);
-                CCCamera camera = new CCCamera(cameraVisibleBounds, cameraPosition, cameraTarget);
-                
-                layer.Camera = Camera;
-    
-                scene.AddChild(layer);
-                sharedWindow.RunWithScene(scene);
-            }
+            win.SetDesignResolutionSize(
+	    	960, 640, CCSceneResolutionPolicy.ShowAll);
+
+            var scene = new CCScene(win);
+            var layer = new MyLayer();
+
+            var bounds = new CCSize (1000, 500);
+            var target = new CCPoint3(0, 0, 3);
+            var position = new CCPoint3(0, 0, 100);
+            var camera = new CCCamera (bounds, position, target);
+            
+            layer.Camera = Camera;
+
+            scene.AddChild(layer);
+            sharedWindow.RunWithScene(scene);
         }
     }
+
+    // Custom viewport
+    // 
+    // As with the default, with the exception that the scene uses a custom
+    // viewport
     
-    /* Custom viewport
-     * 
-     * As with the default, with the exception that the scene uses a custom viewport
-     * 
-     * 
-     */ 
-    
-    namespace mynamespace
+    public class AppDelegate : CCAppDelegate
     {
-        public class AppDelegate : CCApplicationDelegate
+        public override void AppDidFinishLaunching(CCApp app, CCWindow win)
         {
-            public override void ApplicationDidFinishLaunching(CCApplication application, CCWindow mainWindow)
-            {
-                mainWindow.SetDesignResolutionSize(960, 640, CCSceneResolutionPolicy.ShowAll);
-                
-                // Specify the ratio of the screen to occupy
-                // Note: top-left corner represents origin in screen space
-                CCViewport topLeftViewport = new CCViewport(new CCRect(0.0f, 0.0f, 0.5f, 0.5f));
-    
-                CCScene scene = new CCScene(mainWindow, topLeftViewport);
-                
-                // Make sure we set custom policy, or else we to default to policy set by window
-                // i.e. CCSceneResolutionPolicy.ShowAll implies that entire screen is used
-                scene.SceneResolutionPolicy = CCSceneResolutionPolicy.Custom;
-    
-                CCLayer layer = new MyLayer();
-    
-                scene.AddChild(layer);
-                sharedWindow.RunWithScene(scene);
-            }
+            win.SetDesignResolutionSize(
+		960, 640, CCSceneResolutionPolicy.ShowAll);
+            
+            // Specify the ratio of the screen to occupy
+            // Note: top-left corner represents origin in screen space
+
+            var topLeft = new CCViewport(new CCRect(0, 0, 0.5, 0.5));
+
+            var scene = new CCScene(win, topLeft);
+            
+            // Make sure we set custom policy, or else we to default to policy
+	    // set by window i.e. CCSceneResolutionPolicy.ShowAll implies that
+	    // entire screen is used
+
+            scene.SceneResolutionPolicy = CCSceneResolutionPolicy.Custom;
+
+            var layer = new MyLayer();
+
+            scene.AddChild(layer);
+            sharedWindow.RunWithScene(scene);
         }
     }
-    
-    
-    /* Multiple running scenes/viewport
-     * 
-     * Create multiple scene directors to have multiple running scenes
-     * 
-     * 
-     */ 
-    
-    namespace mynamespace
-    {
-        public class AppDelegate : CCApplicationDelegate
+
+    // Multiple running scenes/viewport
+    //
+    // Create multiple scene directors to have multiple running scenes
+
+        public class AppDelegate : CCAppDelegate
         {
-            public override void ApplicationDidFinishLaunching(CCApplication application, CCWindow mainWindow)
+            public override void AppDidFinishLaunching(CCApp app, CCWindow win)
             {
-                mainWindow.SetDesignResolutionSize(960, 640, CCSceneResolutionPolicy.ShowAll);
+                win.SetDesignResolutionSize(
+			960, 640, CCSceneResolutionPolicy.ShowAll);
     
-                CCViewport topLeftViewport = new CCViewport(new CCRect(0.0f, 0.0f, 0.5f, 0.5f));
-                CCViewport topRightViewport = new CCViewport(new CCRect(0.5f, 0.0f, 0.5f, 0.5f));
+                var topLeft = new CCViewport(new CCRect(0, 0, .5, .5));
+                var topRight = new CCViewport(new CCRect(0, 0, .5, .5));
     
-                CCDirector sceneDirector1 = new CCDirector();
-                CCDirector sceneDirector2 = new CCDirector();
+                var sceneDirector1 = new CCDirector();
+                var sceneDirector2 = new CCDirector();
     
-                CCScene scene1 = new CCScene(mainWindow, topLeftViewport, sceneDirector1);
-                scene1.SceneResolutionPolicy = CCSceneResolutionPolicy.Custom;
+                var scene1 = new CCScene(win, topLeft, sceneDirector1) {
+                    SceneResolutionPolicy = CCSceneResolutionPolicy.Custom
+		};
     
-                CCScene scene2 = new CCScene(mainWindow, topRightViewport, sceneDirector2);
-                scene2.SceneResolutionPolicy = CCSceneResolutionPolicy.Custom;
+                var scene2 = new CCScene(win, topRight, sceneDirector2) {
+                    SceneResolutionPolicy = CCSceneResolutionPolicy.Custom
+		}
     
-                CCLayer layer1 = new MyLayer();
-                CCLayer layer2 = new MyLayer2();
+                var layer1 = new MyLayer();
+                var layer2 = new MyLayer2();
     
                 scene1.AddChild(layer1);
                 scene2.AddChild(layer2);
