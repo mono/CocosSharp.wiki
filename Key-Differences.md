@@ -40,6 +40,8 @@ We opted for a simpler design.   In CocosSharp, Actions are immutable recipes th
 
 We studied the API and reduced the API surface where possible.  We removed utility and support classes from the public API as this allows us to change the internals without breaking compatibility in the future.  By keeping the public contract smaller, we gain flexibility on what we can do internally.
 
+We have also cleaned up the public API for fields, removed internal fields from the public API and sanitized both parameter names as well as some of the internals.
+
 This helped pave the way for the Portable Class Libraries support in CocosSharp.
 
 # NuGet and Portable Class Libraries
