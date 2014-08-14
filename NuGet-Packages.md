@@ -10,7 +10,7 @@ If you are using Shared Projects for sharing code, or you need to access low lev
 
 These are the packages available:
 
-[CocosSharp for Mac](https://www.nuget.org/packages/CocosSharp.MacOS/)
+[CocosSharp for Mac](https://www.nuget.org/packages/CocosSharp.MacOS/) - XamMac only
 
 [CocosSharp for Android](https://www.nuget.org/packages/CocosSharp.Android/)
 
@@ -34,7 +34,7 @@ Currently this mean choosing one of the Windows backends or the Mac.   In the fo
 
 [CocosSharp PCL for Mac](https://www.nuget.org/packages/CocosSharp.PCL.Shared.MacOS/)
 * PCL
-* Mac
+* Mac - XamMac only
 * iOS 
 * Android 
 
@@ -58,4 +58,3 @@ Currently this mean choosing one of the Windows backends or the Mac.   In the fo
 * iOS
 * Android
 * WP8
-
