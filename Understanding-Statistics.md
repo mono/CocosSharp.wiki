@@ -33,3 +33,5 @@ The meaning of the values:
 * The time it took to draw and FPS can become misleading when comparing to frame rates below 15 frames per second
      
 **Note** There is a special case for Xamarin iOS monotouch on emulator where they aggresively call garbage collection themselves on the simulator. This should not affect the devices though. So we check if we are running on a Device and only update the counters if we are.
+
+(parts of the description from [Stack Overflow comment](http://stackoverflow.com/a/10933181) by Steffen Itterheim)
