@@ -43,7 +43,7 @@ This label uses the fonts that are supplied on the platform you are targeting.  
 * Supports Kerning
 * The fonts can be any size that you specify and will be generated on the fly.
 * Developer has to be careful because not all fonts exist on all platforms.
-* The .TTF needs to be delivered with the application and may have copyrights.
+* If the developer decides to use a .TTF it needs to be delivered along with the application and may have copyrights associated with them.
 * The fonts generated can look different per platform even though the same font is used.  This is due to the underlying graphics rendering of each platform.
 * Supported on all platforms **except Windows Phone** at this time.
 
