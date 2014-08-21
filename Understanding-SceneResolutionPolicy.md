@@ -1,7 +1,15 @@
-
 # What is Resolution Policy?
 
 The Resolution Policy of a Scene determines how the Scene will be updated to fill its content.
+
+You can set the Design Resolution Policy on the ApplicationDelegate:
+
+        public override void ApplicationDidFinishLaunching(CCApplication application, CCWindow mainWindow)
+        {
+            mainWindow.SetDesignResolutionSize(960, 640, CCSceneResolutionPolicy.ShowAll);
+        }
+
+The above piece of code will scale your content to fit 960,640 resolution and the default filling of your content will be ShowAll.
 
 ### Examples Pending:
 
