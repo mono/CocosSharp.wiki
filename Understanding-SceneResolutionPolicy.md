@@ -9,7 +9,14 @@ You can set the Design Resolution Policy on the ApplicationDelegate:
             mainWindow.SetDesignResolutionSize(960, 640, CCSceneResolutionPolicy.ShowAll);
         }
 
-The above piece of code will scale your content to fit 960,640 resolution and the default filling of your content will be ShowAll.
+The above piece of code will scale your content to fit 960,640 resolution and the default SceneResolutionPolicy of your Scenes will be ShowAll.
+
+The SceneResolutionPolicy can be overridden on a per scene basis within the layer that is associated.
+
+        public override void AddedToScene()
+        {
+            Scene.SceneResolutionPolicy = CCSceneResolutionPolicy.NoBorder;
+        }  
 
 ### Examples Pending:
 
