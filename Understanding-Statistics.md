@@ -12,7 +12,7 @@ The meaning of the values:
 
 > *  5623459 -- memory consumption in bytes
 > *  3       -- garbage collection counter (always 0 when in iOS simulator, see **Note** below)
-> *  082     -- number of draw calls
+> *  015     -- number of draw calls
 > *  0.003   -- time it took to update the frame
 > *  0.356   -- time it took to draw the frame
 > *  60.0    -- frames per second
