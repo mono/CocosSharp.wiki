@@ -1,4 +1,3 @@
-
 In CocosSharp we can display certain statistics to the developer so that they can monitor the resources as their game development advances.  To turn this on you can access the DisplayStats from the CCWindow of your ApplicationDelegate.
 
 >         public override void ApplicationDidFinishLaunching(CCApplication application, CCWindow mainWindow)
@@ -6,6 +5,8 @@ In CocosSharp we can display certain statistics to the developer so that they ca
 >  
 >             mainWindow.DisplayStats = true;
 >         }
+
+**- Sample screen shot needed**
 
 The meaning of the values:
 
