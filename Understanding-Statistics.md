@@ -29,7 +29,7 @@ The meaning of the values:
 
 5) The time it took to draw a new frame.  Since you need to draw a new frame every 0.016666666 seconds in order to achieve 60 frames per second (1/60 = 0,0166...) this number can tell you how close your game is to dropping below 60 fps.      
 
-5) The last number is the number of frames per second. This value, like the previous one, is averaged over several frames so that it doesn't fluctuate as much (makes it hard to read).
+6) The last number is the number of frames per second. This value, like the previous one, is averaged over several frames so that it doesn't fluctuate as much (makes it hard to read).
      
 * The time it took to draw and FPS can become misleading when comparing to frame rates below 15 frames per second
      
