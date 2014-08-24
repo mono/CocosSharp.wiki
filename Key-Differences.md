@@ -80,23 +80,23 @@ In the CocosSharp model, we broke away from this design, mostly to eliminate the
 
 The model is now:
 * CCApplication (no longer a singleton, although limited to one instance when using current MonoGame)
-** Initializes game
-** Handles input events
+  * Initializes game
+  * Handles input events
 * CCWindow (no longer a singleton)
-** Takes over rendering (takes the role that previously was handled by CCDirector)
+  * Takes over rendering (takes the role that previously was handled by CCDirector)
 * CCViewport (new!)
-** Wraps the MonoGame Viewport class
-** Adds support for multiple viewports
+  * Wraps the MonoGame Viewport class
+  * Adds support for multiple viewports
 * CCDirector
-** Solely responsible for maintaining a stack of CCScene objects
-** Previous tasks delegated to other classes
+  * Solely responsible for maintaining a stack of CCScene objects
+  * Previous tasks delegated to other classes
 * CCScene
-** Associates a group of CCNode children with a common CCWindow and a common CCViewport
+  * Associates a group of CCNode children with a common CCWindow and a common CCViewport
 * CCLayer
-** Links a specific set of nodes to a common CCCamera
-** No longer resizable, takes on the dimensions of the viewport
+  * Links a specific set of nodes to a common CCCamera
+  * No longer resizable, takes on the dimensions of the viewport
 * CCNode
-** The existing workhorse
+  * The existing workhorse
 
 # New hierarchy Use Cases
     // Default case
