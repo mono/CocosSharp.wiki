@@ -242,3 +242,6 @@ Two types of Event Dispatching
 - Scene Graph
 - Fixed Priority
 
+# Licensing
+
+CocosSharp is licensed under the MIT license terms, in a similar spirit to cocos2d for Objective-C and Cocos-2D with C++.   Cocos2D-XNA has switched from the MIT license to the Affero GPL license.
