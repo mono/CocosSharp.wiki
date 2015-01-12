@@ -2,4 +2,5 @@ To make it easier for users to dive into CocoSharp we're providing project templ
 
 To find out how to obtain these templates [click here](https://forums.xamarin.com/discussion/26822/cocossharp-project-templates-for-xamarin-studio)
 
-Visual Studio templates coming soon.
+To find out how to obtain the Visual Studio templates [click here](http://forums.xamarin.com/discussion/30701/cocossharp-project-templates-for-visual-studio).
+
