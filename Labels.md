@@ -22,7 +22,7 @@ This type of label uses a character map atlas to display it's text.  The advanta
 **- Screen shot here**
 
 # CCLabelTtf
-**Marked obsolete as of release v1.4.0.0 - See [CCLabel](https://github.com/mono/CocosSharp/wiki/Labels#cclabel)**Even though this type of label hints at being a label that displays .TTF (True Type Fonts) it actually does not have anything to do with TTF at all.  This label type is a wrapper around an XNA/MonoGame spritefont resource.
+**Marked obsolete as of release v1.4.0.0 - See [CCLabel](https://github.com/mono/CocosSharp/wiki/Labels#cclabel)**  Even though this type of label hints at being a label that displays .TTF (True Type Fonts) it actually does not have anything to do with TTF at all.  This label type is a wrapper around an XNA/MonoGame spritefont resource.
 
 * Can use the numerous .xnb spritefont resources that can be found on the internet.
 * Can create your own using the XNA Content Pipeline or MonoGames Gui Content Pipeline with the caveat that these are unfortunately Windows only for now.  MonoGame has an experimental Mac version as well.
