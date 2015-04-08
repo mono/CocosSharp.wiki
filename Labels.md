@@ -34,6 +34,8 @@ This type of label uses a character map atlas to display it's text.  The advanta
 **- Screen shot here**
 
 # CCLabel
+As of version v1.4.0.0 this label unifies the CCLabelTtf and CCLabelBMFont label types.
+
 This label uses the fonts that are supplied on the platform you are targeting.  A .ttf font can be used as well by including it with the application.  
 
 * The bitmap (image) can be customized with graphics editors.
