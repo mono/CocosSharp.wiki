@@ -208,7 +208,7 @@ Example use of creating a `CCLabelFormat` with specific attributes that can be p
     label1 = new CCLabel("Hello SpriteFont", "fonts/arial", 26, centeredLabelFormat);
 
 
-`CCLabel` SpriteFont support adds more flexibility than just the ability to change where the resource content is.  They also add the flexibility of loading the resource without having to create them with the Font Size nomenclatu that `CCLabelTtf` forces on the developer.  Creating a `CCLabel` that uses a SpriteFont uses the naming convention of "Font Name" plus the "Font Size" so the resource name would need to be "arial-26.xnb" to find the correct one.  
+`CCLabel` SpriteFont support adds more flexibility than just the ability to change where the resource content is.  They also add the flexibility of loading the resource without having to create them with the Font Size nomenclature that `CCLabelTtf` forces on the developer.  Creating a `CCLabel` that uses a SpriteFont uses the naming convention of "Font Name" plus the "Font Size" so the resource name would need to be "arial-26.xnb" to find the correct one.  
 
 Example being:
 
