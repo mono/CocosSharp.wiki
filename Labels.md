@@ -180,7 +180,7 @@ The CCLabelFormat also has some predefined static definitions that can be used:
 * CCLabelFormat.BitmapFont
 * CCLabelFormat.SystemFont
 
-If a CCLabelFormat is not passed to the CCLabel upon creation it will try to create the correct type of label by trying to create a label of each type until it finds one that was able to be created with the information provided.  This is discouraged though as it does have some performance impact trying to load assets that do not exist so it is always better to try and create a label of the known type.  If you have a lot of 
+If a CCLabelFormat is not passed to the CCLabel upon creation it will try to create the correct type of label by trying to create a label of each type until it finds one that was able to be created with the information provided.  This is discouraged though as it does have some performance impact trying to load assets that do not exist so it is always better to try and create a label of the known type.  If you have a lot of labels with specific formatting you can create a model CCLabelFormat that can be used as described below. 
 
 An example of using the CCLabelFormat is as follow:
 
