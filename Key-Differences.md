@@ -251,7 +251,7 @@ See the section on [Labels](https://github.com/mono/CocosSharp/wiki/Labels)
 * Very Large map loading and displaying
 * Tile culling - If the tile does not fit in the view it will not be drawn - enhanced performance
 * Support for Hexagonal and Staggered maps
-* Support for [Tiled](http://www.mapeditor.org/) Animated tiles - Available in Daily Download
+* Support for [Tiled](http://www.mapeditor.org/) Animated tiles - Available in v0.11 Daily Download
 * Support for Objects - Rectangle, Ellipse, Line etc...
 * Custom properties
 
