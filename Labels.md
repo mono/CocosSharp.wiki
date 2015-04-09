@@ -14,6 +14,8 @@ As of version v1.4.0.0 this label unifies the CCLabelTtf and CCLabelBMFont label
 
 This label type allows for the use of Bitmap fonts, SpriteFonts and when a SystemFont is specified as the label type will use the platforms native graphics routines to draw and layout an image sprite.
 
+Due to the inconsistencies of how all the different label types worked we have tried to unify all of the labels into one object CCLabel that provides as consistent an interface as possible.
+
 The new unified label now sports a whole new set of constructors:
 
 
