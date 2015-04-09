@@ -10,7 +10,7 @@ This type of label uses a character map atlas to display it's text.  The advanta
 **- Screen shot here**
 ---
 # CCLabel
-As of version v1.4.0.0 this label unifies the CCLabelTtf and CCLabelBMFont label types.
+As of version v1.4.0.0 this label unifies the `CCLabelTtf` and `CCLabelBMFont` label types.
 
 This label type allows for the use of Bitmap fonts, SpriteFonts and when a SystemFont is specified as the label type will use the platforms native graphics routines to draw and layout an image sprite.
 
@@ -167,7 +167,7 @@ The new unified label now sports a whole new set of constructors:
         /// <param name="texture">Texture Atlas to be used.</param>
         public CCLabel(string str, string fntFile, float size, CocosSharp.CCTextAlignment hAlignment, CocosSharp.CCVerticalTextAlignment vAlignment, CocosSharp.CCPoint imageOffset, CocosSharp.CCTexture2D texture) { }
 
-As you will notice there is a new parameter type that can be passed which is a CCLabelFormat.  The CCLabelFormat specifies the type of label to create:
+As you will notice there is a new parameter type that can be passed which is a `CCLabelFormat`.  The `CCLabelFormat` specifies the type of label to create:
 
         Unknown - Default type and when encountered will try to determine the label type automatically.
         SpriteFont - Specifies that that label that will be created will use a SpriteFont definition.
@@ -175,14 +175,14 @@ As you will notice there is a new parameter type that can be passed which is a C
         CharacterMap - Not implemented at this time
         SystemFont - Specifies that that label that will be created will use a System defined font or .ttf that is included as content of the project.
 
-The CCLabelFormat also has some predefined static definitions that can be used:
+The `CCLabelFormat` also has some predefined static definitions that can be used:
 * CCLabelFormat.SpriteFont
 * CCLabelFormat.BitmapFont
 * CCLabelFormat.SystemFont
 
-If a CCLabelFormat is not passed to the CCLabel upon creation it will try to create the correct type of label by trying to create a label of each type until it finds one that was able to be created with the information provided.  This is discouraged though as it does have some performance impact trying to load assets that do not exist so it is always better to try and create a label of the known type.  If you have a lot of labels with specific formatting you can create a model CCLabelFormat that can be used as described below. 
+If a `CCLabelFormat` is not passed to the `CCLabel` upon creation it will try to create the correct type of label by trying to create a label of each type until it finds one that was able to be created with the information provided.  This is discouraged though as it does have some performance impact trying to load assets that do not exist so it is always better to try and create a label of the known type.  If you have a lot of labels with specific formatting you can create a model CCLabelFormat that can be used as described below. 
 
-An example of using the CCLabelFormat is as follow:
+An example of using the `CCLabelFormat` is as follow:
 
     // CCLabel Sprite Font
     label1 = new CCLabel("Hello SpriteFont", "fonts/arial", 26, CCLabelFormat.SpriteFont);
@@ -196,13 +196,13 @@ An example of using the CCLabelFormat is as follow:
     // CCLabel using the MorrisRoman-Black.ttf font included as content in the fonts folder
     label1 = new CCLabel("Hello MorrisRoman-Black", "fonts/MorrisRoman-Black.ttf", size, CCLabelFormat.SystemFont)
 
-Along with the Label type specification the CCLabelFormat also allows you to specify the following properties:
+Along with the Label type specification the `CCLabelFormat` also allows you to specify the following properties:
 
 * Alignment - A CCTextAlignment enumeration to specify the Horizontal text alignment when used with a constructor that takes a dimensions parameter or when the label's dimensions are set with the Dimensions property that define a width and height to be used for layout. 
 * LineAlignment - A CCVerticalTextAlignment enumeration to specify the Vertical text alignment when used with a constructor that takes a dimensions parameter or when the label's dimensions are set with the Dimensions property that define a width and height to be used for layout. 
 * LineBreaking - A CCLabelLineBreak enumeration of None, Character or Word that guides the text layout how to break text when used with a constructor that takes a dimensions parameter or when the label's dimensions are set with the Dimensions property that define a width and height to be used for layout. 
 
-Example use of creating a CCLabelFormat with specific attributes that can be passed to multiple CCLabel constructors.
+Example use of creating a `CCLabelFormat` with specific attributes that can be passed to multiple CCLabel constructors.
 
     // LabelFormat specifying horizontal and vertical layout alignments to centered.
     var centeredLabelFormat = new CCLabelFormat(CCLabelFormatFlags.SpriteFont) { Alignment = CCTextAlignment.Center, LineAlignment = CCVerticalTextAlignment.Center };
@@ -215,12 +215,12 @@ Example use of creating a CCLabelFormat with specific attributes that can be pas
 
 **Pros**
 
-* Now only one label type CCLabel.
+* Now only one label type `CCLabel` and object.
 * Consistent interface defining labels.
 * Consistent look and feel when specifying AnchorPoints, Horizontal and Vertical Alignment etc. There admittedly have been problems with this in the past over the different labels that were provided.
 * It is very flexible. When **a Bitmap Font** or **a SpriteFont** is specified each letter of the label can be treated as it's own specific object.  Thus you can attach CCActions to each character to create interesting effects.  This does **NOT** work with System Fonts for now.
 * Bitmap and SpriteFont fonts are supported on all platforms.
-* Bitmap, SpriteFont and .TTF specified system fonts will use the defined ContentSearchPaths and ContentSearchResolutionOrder to identify the actual assets.  In previous versions of the label this was not possible.
+* Bitmap, SpriteFont and .TTF specified system fonts will use the defined `ContentSearchPaths` and `ContentSearchResolutionOrder` to identify and load the actual assets.  In previous versions of the different incarnations of the labels this was not possible.
 
 **Cons**
 ----
