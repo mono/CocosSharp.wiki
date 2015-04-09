@@ -165,10 +165,10 @@ The new unified label now sports a whole new set of constructors:
 As you will notice there is a new parameter type that can be passed which is a `CCLabelFormat`.  The `CCLabelFormat` specifies the type of label to create:
 
 * Unknown - Default type and when encountered will try to determine the label type automatically.
-* SpriteFont - Specifies that that label that will be created will use a SpriteFont definition.
-* BitmapFont - Specifies that that label that will be created will use a Bitmap Font definition.
+* SpriteFont - Specifies a label that will be created will use a SpriteFont definition.
+* BitmapFont - Specifies a label that will be created will use a Bitmap Font definition.
 * CharacterMap - Not implemented at this time
-* SystemFont - Specifies that that label that will be created will use a System defined font or .ttf that is included as content of the project.
+* SystemFont - Specifies a label that will be created will use a System defined font or .ttf that is included as content of the project.
 
 The `CCLabelFormat` also has some predefined static definitions that can be used:
 * CCLabelFormat.SpriteFont
@@ -191,11 +191,13 @@ An example of using the `CCLabelFormat` is as follow:
     // CCLabel using the MorrisRoman-Black.ttf font included as content in the fonts folder
     label1 = new CCLabel("Hello MorrisRoman-Black", "fonts/MorrisRoman-Black.ttf", size, CCLabelFormat.SystemFont)
 
+**Specific note:** Developer needs to specify the .ttf file extension so that the `CCLabel` being created knows that special asset loading actions needs to be performed on different platforms.
+ 
 Along with the Label type specification the `CCLabelFormat` also allows you to specify the following properties:
 
-* Alignment - A CCTextAlignment enumeration to specify the Horizontal text alignment when used with a constructor that takes a dimensions parameter or when the label's dimensions are set with the Dimensions property that define a width and height to be used for layout. 
-* LineAlignment - A CCVerticalTextAlignment enumeration to specify the Vertical text alignment when used with a constructor that takes a dimensions parameter or when the label's dimensions are set with the Dimensions property that define a width and height to be used for layout. 
-* LineBreaking - A CCLabelLineBreak enumeration of None, Character or Word that guides the text layout how to break text when used with a constructor that takes a dimensions parameter or when the label's dimensions are set with the Dimensions property that define a width and height to be used for layout. 
+* Alignment - A `CCTextAlignment` enumeration to specify the Horizontal text alignment when used with a constructor that takes a dimensions parameter or when the label's dimensions are set with the Dimensions property that define a width and height to be used for layout. 
+* LineAlignment - A `CCVerticalTextAlignment` enumeration to specify the Vertical text alignment when used with a constructor that takes a dimensions parameter or when the label's dimensions are set with the Dimensions property that define a width and height to be used for layout. 
+* LineBreaking - A `CCLabelLineBreak` enumeration of None, Character or Word that guides the text layout how to break text when used with a constructor that takes a dimensions parameter or when the label's dimensions are set with the Dimensions property that define a width and height to be used for layout. 
 
 Example use of creating a `CCLabelFormat` with specific attributes that can be passed to multiple CCLabel constructors.
 
