@@ -246,13 +246,14 @@ Two types of Event Dispatching
 
 See the section on [Labels](https://github.com/mono/CocosSharp/wiki/Labels)
 
-# Greatly enhanced Tiled Tile Map support
+# Greatly enhanced [Tiled](http://www.mapeditor.org/) Tile Map Editor support
 
 * Very Large map loading and displaying
-* Tile culling - If the tile is does not fit in the view it will not be drawn - enhanced performance
+* Tile culling - If the tile does not fit in the view it will not be drawn - enhanced performance
 * Support for Hexagonal and Staggered maps
-* Support for Tiled Animated tiles
+* Support for [Tiled](http://www.mapeditor.org/) Animated tiles - Available in Daily Download
 * Support for Objects - Rectangle, Ellipse, Line etc...
+* Custom properties
 
 # Licensing
 
