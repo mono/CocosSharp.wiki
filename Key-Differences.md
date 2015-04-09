@@ -242,6 +242,18 @@ Two types of Event Dispatching
 - Scene Graph
 - Fixed Priority
 
+# Unified Label
+
+See the section on [Labels](https://github.com/mono/CocosSharp/wiki/Labels)
+
+# Greatly enhanced Tiled Tile Map support
+
+* Very Large map loading and displaying
+* Tile culling - If the tile is does not fit in the view it will not be drawn - enhanced performance
+* Support for Hexagonal and Staggered maps
+* Support for Tiled Animated tiles
+* Support for Objects - Rectangle, Ellipse, Line etc...
+
 # Licensing
 
 CocosSharp is licensed under the MIT license terms, in a similar spirit to cocos2d for Objective-C and Cocos-2D with C++.   Cocos2D-XNA has switched from the MIT license to the Affero GPL license.
