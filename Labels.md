@@ -180,6 +180,8 @@ The CCLabelFormat also has some predefined static definitions that can be used:
 * CCLabelFormat.BitmapFont
 * CCLabelFormat.SystemFont
 
+If a CCLabelFormat is not passed to the CCLabel upon creation it will try to create the correct type of label by trying to create a label of each type until it finds one that was able to be created with the information provided.  This is discouraged though as it does have some performance impact trying to load assets that do not exist so it is always better to try and create a label of the known type.  If you have a lot of 
+
 An example of using the CCLabelFormat is as follow:
 
     // CCLabel Sprite Font
@@ -199,6 +201,14 @@ Along with the Label type specification the CCLabelFormat also allows you to spe
 * Alignment - A CCTextAlignment enumeration to specify the Horizontal text alignment when used with a constructor that takes a dimensions parameter or when the label's dimensions are set with the Dimensions property that define a width and height to be used for layout. 
 * LineAlignment - A CCVerticalTextAlignment enumeration to specify the Vertical text alignment when used with a constructor that takes a dimensions parameter or when the label's dimensions are set with the Dimensions property that define a width and height to be used for layout. 
 * LineBreaking - A CCLabelLineBreak enumeration of None, Character or Word that guides the text layout how to break text when used with a constructor that takes a dimensions parameter or when the label's dimensions are set with the Dimensions property that define a width and height to be used for layout. 
+
+Example use of creating a CCLabelFormat with specific attributes that can be passed to multiple CCLabel constructors.
+
+    // LabelFormat specifying horizontal and vertical layout alignments to centered.
+    var centeredLabelFormat = new CCLabelFormat(CCLabelFormatFlags.SpriteFont) { Alignment = CCTextAlignment.Center, LineAlignment = CCVerticalTextAlignment.Center };
+
+    // CCLabel Sprite Font using the centeredLabelFormat
+    label1 = new CCLabel("Hello SpriteFont", "fonts/arial", 26, centeredLabelFormat);
 
 
 ----
