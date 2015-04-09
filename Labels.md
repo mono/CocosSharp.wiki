@@ -192,15 +192,18 @@ An example of using the CCLabelFormat is as follow:
     label1 = new CCLabel("Hello System Font", "Arial", 20, CCLabelFormat.SystemFont);
 
     // CCLabel using the MorrisRoman-Black.ttf font included as content in the fonts folder
-    label1 = new CCLabel(text, "fonts/MorrisRoman-Black.ttf", size, CCLabelFormat.SystemFont)
+    label1 = new CCLabel("Hello MorrisRoman-Black", "fonts/MorrisRoman-Black.ttf", size, CCLabelFormat.SystemFont)
+
+Along with the Label type specification the CCLabelFormat also allows you to specify the following properties:
+
+* Alignment - A CCTextAlignment enumeration to specify the Horizontal text alignment when used with a constructor that takes a dimensions parameter or when the label's dimensions are set with the Dimensions property that define a width and height to be used for layout. 
+* LineAlignment - A CCVerticalTextAlignment enumeration to specify the Vertical text alignment when used with a constructor that takes a dimensions parameter or when the label's dimensions are set with the Dimensions property that define a width and height to be used for layout. 
+* LineBreaking - A CCLabelLineBreak enumeration of None, Character or Word that guides the text layout how to break text when used with a constructor that takes a dimensions parameter or when the label's dimensions are set with the Dimensions property that define a width and height to be used for layout. 
 
 
-* The bitmap (image) can be customized with graphics editors.
-* The label can be updated without penalty.  Internally the label uses a SpriteBatchNode so changing the text is just a matter of making the specific image of the character visible or not.
-* Fast because it uses a SpriteBatchNode the same as CCLabelBMFont but only the characters that are specified are generated instead of one large Bitmap.  The character map image is generated on the fly when a specific character image is needed.
+----
+
 * It is very flexible. Each letter of the label can be treated as it's own specific object.  Thus you can attach CCActions to each character to create interesting effects.
-* Supports Kerning
-* The fonts can be any size that you specify and will be generated on the fly.
 * Developer has to be careful because not all fonts exist on all platforms.
 * If the developer decides to use a .TTF it will also need to be delivered along with the application and may have copyrights associated with them.
 * The fonts generated can look different per platform even though the same font is used.  This is due to the underlying graphics rendering of each platform.
