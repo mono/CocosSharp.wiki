@@ -213,16 +213,16 @@ Example use of creating a CCLabelFormat with specific attributes that can be pas
 
 ----
 
-Pros
-----
+**Pros**
 
 * Now only one label type CCLabel.
 * Consistent interface defining labels.
-* Consistent look and feel when specifying AnchorPoints, Horizontal and Vertical Alignment etc. 
-* It is very flexible. When **a Bitmap Font** or **a SpriteFont** is specified each letter of the label can be treated as it's own specific object.  Thus you can attach CCActions to each character to create interesting effects.  This does not work with System Fonts for now.
+* Consistent look and feel when specifying AnchorPoints, Horizontal and Vertical Alignment etc. There admittedly have been problems with this in the past over the different labels that were provided.
+* It is very flexible. When **a Bitmap Font** or **a SpriteFont** is specified each letter of the label can be treated as it's own specific object.  Thus you can attach CCActions to each character to create interesting effects.  This does **NOT** work with System Fonts for now.
 * Bitmap and SpriteFont fonts are supported on all platforms.
+* Bitmap, SpriteFont and .TTF specified system fonts will use the defined ContentSearchPaths and ContentSearchResolutionOrder to identify the actual assets.  In previous versions of the label this was not possible.
 
-Cons
+**Cons**
 ----
 * Developer has to be careful because not all fonts exist on all platforms when using System Fonts.  To have a consistent look and feel to your labels it is always better to use a Bitmap or SpriteFont font.
 * Developer has to be careful when using System Fonts as the native drawing routines of each platform does and will create fonts differently.  This includes sizes as well so be fore warned.
