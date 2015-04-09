@@ -8,7 +8,7 @@ CocosSharp contains 4 types of Labels that can be used.  (As of v1.4.0.0 CCLabel
 This type of label uses a character map atlas to display it's text.  The advantages of using this type of label is that it is fast but is not very flexible.  This label has been superseded by CCLabelBMFont and is mostly used to maintain backwards compatibility.  For instance CCStats.cs, for displaying the statistics, uses a CCLabelAtlas with an embedded image file.
 
 **- Screen shot here**
-
+---
 # CCLabel
 As of version v1.4.0.0 this label unifies the CCLabelTtf and CCLabelBMFont label types.
 
@@ -213,11 +213,21 @@ Example use of creating a CCLabelFormat with specific attributes that can be pas
 
 ----
 
-* It is very flexible. Each letter of the label can be treated as it's own specific object.  Thus you can attach CCActions to each character to create interesting effects.
-* Developer has to be careful because not all fonts exist on all platforms.
+Pros
+----
+
+* Now only one label type CCLabel.
+* Consistent interface defining labels.
+* Consistent look and feel when specifying AnchorPoints, Horizontal and Vertical Alignment etc. 
+* It is very flexible. When **a Bitmap Font** or **a SpriteFont** is specified each letter of the label can be treated as it's own specific object.  Thus you can attach CCActions to each character to create interesting effects.  This does not work with System Fonts for now.
+* Bitmap and SpriteFont fonts are supported on all platforms.
+
+Cons
+----
+* Developer has to be careful because not all fonts exist on all platforms when using System Fonts.  To have a consistent look and feel to your labels it is always better to use a Bitmap or SpriteFont font.
+* Developer has to be careful when using System Fonts as the native drawing routines of each platform does and will create fonts differently.  This includes sizes as well so be fore warned.
 * If the developer decides to use a .TTF it will also need to be delivered along with the application and may have copyrights associated with them.
-* The fonts generated can look different per platform even though the same font is used.  This is due to the underlying graphics rendering of each platform.
-* Supported on all platforms **except Windows Phone** at this time.
+* System fonts are **NOT** supported on **Windows Phone** at this time.
 
 **- Screen shot here**
 
