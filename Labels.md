@@ -191,7 +191,7 @@ An example of using the `CCLabelFormat` is as follow:
     // CCLabel using the MorrisRoman-Black.ttf font included as content in the fonts folder
     label1 = new CCLabel("Hello MorrisRoman-Black", "fonts/MorrisRoman-Black.ttf", size, CCLabelFormat.SystemFont)
 
-**Specific note:** Developer needs to specify the .ttf file extension so that the `CCLabel` being created knows that special asset loading actions needs to be performed on different platforms.
+**.ttf usage note:** Developer needs to specify the .ttf file extension so that the `CCLabel` being created knows that special asset loading actions needs to be performed on different platforms.
  
 Along with the Label type specification the `CCLabelFormat` also allows you to specify the following properties:
 
