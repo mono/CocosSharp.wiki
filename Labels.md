@@ -18,153 +18,154 @@ The new unified label now sports a whole new set of constructors:
 
 
 
-`        /// <summary>`
-        `/// Initializes a new instance of the <see cref="CocosSharp.CCLabel"/> class.`
-        `/// </summary>`
-        `public CCLabel() { }`
+`        /// <summary>
+        /// Initializes a new instance of the <see cref="CocosSharp.CCLabel"/> class.
+        /// </summary>
+        public CCLabel() { }
         
-        `/// <summary>`
-        `/// Initializes a new instance of the <see cref="CocosSharp.CCLabel"/> class.`
-        `/// </summary>`
-        `/// <param name="str">Initial text of the label.</param>`
-        `/// <param name="fntFile">Font definition file to use.</param>`
-        `public CCLabel(string str, string fntFile) { }`
+        /// <summary>`
+        /// Initializes a new instance of the <see cref="CocosSharp.CCLabel"/> class.`
+        /// </summary>`
+        /// <param name="str">Initial text of the label.</param>`
+        /// <param name="fntFile">Font definition file to use.</param>`
+        public CCLabel(string str, string fntFile) { }`
 
-        `/// <summary>`
-        `/// Initializes a new instance of the <see cref="CocosSharp.CCLabel"/> class.`
-        `/// </summary>`
-        `/// <param name="str">Initial text of the label.</param>`
-        `/// <param name="fntFile">Font definition file to use.</param>`
-        `/// <param name="dimensions">Dimensions that the label should use to layout it's text.</param>`
-        `public CCLabel(string str, string fntFile, CocosSharp.CCSize dimensions) { }`
+        /// <summary>`
+        /// Initializes a new instance of the <see cref="CocosSharp.CCLabel"/> class.`
+        /// </summary>`
+        /// <param name="str">Initial text of the label.</param>`
+        /// <param name="fntFile">Font definition file to use.</param>`
+        /// <param name="dimensions">Dimensions that the label should use to layout it's text.</param>`
+        public CCLabel(string str, string fntFile, CocosSharp.CCSize dimensions) { }`
 
-        `/// <summary>`
-        `/// Initializes a new instance of the <see cref="CocosSharp.CCLabel"/> class.`
-        `/// </summary>`
-        `/// <param name="str">Initial text of the label.</param>`
-        `/// <param name="fntFile">Font definition file to use.</param>`
-        `/// <param name="dimensions">Dimensions that the label should use to layout it's text.</param>`
-        `/// <param name="labelFormat">Label format <see cref="CocosSharp.CCLabelFormat"/>.</param>`
-        `public CCLabel(string str, string fntFile, CocosSharp.CCSize dimensions, CocosSharp.CCLabelFormat labelFormat) { }`
+        /// <summary>`
+        /// Initializes a new instance of the <see cref="CocosSharp.CCLabel"/> class.`
+        /// </summary>`
+        /// <param name="str">Initial text of the label.</param>`
+        /// <param name="fntFile">Font definition file to use.</param>`
+        /// <param name="dimensions">Dimensions that the label should use to layout it's text.</param>`
+        /// <param name="labelFormat">Label format <see cref="CocosSharp.CCLabelFormat"/>.</param>`
+        public CCLabel(string str, string fntFile, CocosSharp.CCSize dimensions, CocosSharp.CCLabelFormat labelFormat) { }`
 
-        `/// <summary>`
-        `/// Initializes a new instance of the <see cref="CocosSharp.CCLabel"/> class.`
-        `/// </summary>`
-        `/// <param name="str">Initial text of the label.</param>`
-        `/// <param name="fntFile">Font definition file to use.</param>`
-        `/// <param name="dimensions">Dimensions that the label should use to layout it's text.</param>`
-        `/// <param name="labelFormat">Label format <see cref="CocosSharp.CCLabelFormat"/>.</param>`
-        `public CCLabel(string str, string fntFile, CocosSharp.CCSize dimensions, CocosSharp.CCLabelFormat labelFormat, CocosSharp.CCPoint imageOffset, CocosSharp.CCTexture2D texture) { }`
+        /// <summary>`
+        /// Initializes a new instance of the <see cref="CocosSharp.CCLabel"/> class.`
+        /// </summary>`
+        /// <param name="str">Initial text of the label.</param>`
+        /// <param name="fntFile">Font definition file to use.</param>`
+        /// <param name="dimensions">Dimensions that the label should use to layout it's text.</param>`
+        /// <param name="labelFormat">Label format <see cref="CocosSharp.CCLabelFormat"/>.</param>`
+        public CCLabel(string str, string fntFile, CocosSharp.CCSize dimensions, CocosSharp.CCLabelFormat labelFormat, CocosSharp.CCPoint imageOffset, CocosSharp.CCTexture2D texture) { }`
 
-        `/// <summary>`
-        `/// Initializes a new instance of the <see cref="CocosSharp.CCLabel"/> class.`
-        `/// </summary>`
-        `/// <param name="str">Initial text of the label.</param>`
-        `/// <param name="fntFile">Font definition file to use.</param>`
-        `/// <param name="dimensions">Dimensions that the label should use to layout it's text.</param>`
-        `/// <param name="hAlignment">Horizontal alignment of the text.</param>`
-        `public CCLabel(string str, string fntFile, CocosSharp.CCSize dimensions, CocosSharp.CCTextAlignment hAlignment) { }`
+        /// <summary>`
+        /// Initializes a new instance of the <see cref="CocosSharp.CCLabel"/> class.`
+        /// </summary>`
+        /// <param name="str">Initial text of the label.</param>`
+        /// <param name="fntFile">Font definition file to use.</param>`
+        /// <param name="dimensions">Dimensions that the label should use to layout it's text.</param>`
+        /// <param name="hAlignment">Horizontal alignment of the text.</param>`
+        public CCLabel(string str, string fntFile, CocosSharp.CCSize dimensions, CocosSharp.CCTextAlignment hAlignment) { }`
 
-        `/// <summary>`
-        `/// Initializes a new instance of the <see cref="CocosSharp.CCLabel"/> class.`
-        `/// </summary>`
-        `/// <param name="str">Initial text of the label.</param>`
-        `/// <param name="fntFile">Font definition file to use.</param>`
-        `/// <param name="dimensions">Dimensions that the label should use to layout it's text.</param>`
-        `/// <param name="hAlignment">Horizontal alignment of the text.</param>`
-        `/// <param name="vAlignement">Vertical alignement of the text.</param>`
-        `public CCLabel(string str, string fntFile, CocosSharp.CCSize dimensions, CocosSharp.CCTextAlignment hAlignment, CocosSharp.CCVerticalTextAlignment vAlignement) { }`
+        /// <summary>`
+        /// Initializes a new instance of the <see cref="CocosSharp.CCLabel"/> class.`
+        /// </summary>`
+        /// <param name="str">Initial text of the label.</param>`
+        /// <param name="fntFile">Font definition file to use.</param>`
+        /// <param name="dimensions">Dimensions that the label should use to layout it's text.</param>`
+        /// <param name="hAlignment">Horizontal alignment of the text.</param>`
+        /// <param name="vAlignement">Vertical alignement of the text.</param>`
+        public CCLabel(string str, string fntFile, CocosSharp.CCSize dimensions, CocosSharp.CCTextAlignment hAlignment, CocosSharp.CCVerticalTextAlignment vAlignement) { }`
 
-        `/// <summary>`
-        `/// Initializes a new instance of the <see cref="CocosSharp.CCLabel"/> class.`
-        `/// </summary>`
-        `/// <param name="str">Initial text of the label.</param>`
-        `/// <param name="fntFile">Font definition file to use.</param>`
-        `/// <param name="dimensions">Dimensions that the label should use to layout it's text.</param>`
-        `/// <param name="hAlignment">Horizontal alignment of the text.</param>`
-        `/// <param name="vAlignement">Vertical alignement of the text.</param>`
-        `/// <param name="imageOffset">Image offset.</param>`
-        `/// <param name="texture">Texture Atlas to be used.</param>`
-        `public CCLabel(string str, string fntFile, CocosSharp.CCSize dimensions, CocosSharp.CCTextAlignment hAlignment, CocosSharp.CCVerticalTextAlignment vAlignment, CocosSharp.CCPoint imageOffset, CocosSharp.CCTexture2D texture) { }`
+        /// <summary>`
+        /// Initializes a new instance of the <see cref="CocosSharp.CCLabel"/> class.`
+        /// </summary>`
+        /// <param name="str">Initial text of the label.</param>`
+        /// <param name="fntFile">Font definition file to use.</param>`
+        /// <param name="dimensions">Dimensions that the label should use to layout it's text.</param>`
+        /// <param name="hAlignment">Horizontal alignment of the text.</param>`
+        /// <param name="vAlignement">Vertical alignement of the text.</param>`
+        /// <param name="imageOffset">Image offset.</param>`
+        /// <param name="texture">Texture Atlas to be used.</param>`
+        public CCLabel(string str, string fntFile, CocosSharp.CCSize dimensions, CocosSharp.CCTextAlignment hAlignment, CocosSharp.CCVerticalTextAlignment vAlignment, CocosSharp.CCPoint imageOffset, CocosSharp.CCTexture2D texture) { }`
 
-        `/// <summary>`
-        `/// Initializes a new instance of the <see cref="CocosSharp.CCLabel"/> class.`
-        `/// </summary>`
-        `/// <param name="str">Initial text of the label.</param>`
-        `/// <param name="fntFile">Font definition file to use.</param>`
-        `/// <param name="size">Font point size.</param>`
-        `public CCLabel(string str, string fntFile, float size) { }`
+        /// <summary>`
+        /// Initializes a new instance of the <see cref="CocosSharp.CCLabel"/> class.`
+        /// </summary>`
+        /// <param name="str">Initial text of the label.</param>`
+        /// <param name="fntFile">Font definition file to use.</param>`
+        /// <param name="size">Font point size.</param>`
+        public CCLabel(string str, string fntFile, float size) { }`
 
-        `/// <summary>`
-        `/// Initializes a new instance of the <see cref="CocosSharp.CCLabel"/> class.`
-        `/// </summary>`
-        `/// <param name="str">Initial text of the label.</param>`
-        `/// <param name="fntFile">Font definition file to use.</param>`
-        `/// <param name="size">Font point size.</param>`
-        `/// <param name="labelFormat">Label format <see cref="CocosSharp.CCLabelFormat"/>.</param>`
-        `public CCLabel(string str, string fntFile, float size, CocosSharp.CCLabelFormat labelFormat) { }`
+        /// <summary>`
+        /// Initializes a new instance of the <see cref="CocosSharp.CCLabel"/> class.`
+        /// </summary>`
+        /// <param name="str">Initial text of the label.</param>`
+        /// <param name="fntFile">Font definition file to use.</param>`
+        /// <param name="size">Font point size.</param>`
+        /// <param name="labelFormat">Label format <see cref="CocosSharp.CCLabelFormat"/>.</param>`
+        public CCLabel(string str, string fntFile, float size, CocosSharp.CCLabelFormat labelFormat) { }`
 
-        `/// <summary>`
-        `/// Initializes a new instance of the <see cref="CocosSharp.CCLabel"/> class.`
-        `/// </summary>`
-        `/// <param name="str">Initial text of the label.</param>`
-        `/// <param name="fntFile">Font definition file to use.</param>`
-        `/// <param name="dimensions">Dimensions that the label should use to layout it's text.</param>`
-        `/// <param name="labelFormat">Label format <see cref="CocosSharp.CCLabelFormat"/>.</param>`
-        `public CCLabel(string str, string fntFile, float size, CocosSharp.CCSize dimensions, CocosSharp.CCLabelFormat labelFormat) { }`
+        /// <summary>`
+        /// Initializes a new instance of the <see cref="CocosSharp.CCLabel"/> class.`
+        /// </summary>`
+        /// <param name="str">Initial text of the label.</param>`
+        /// <param name="fntFile">Font definition file to use.</param>`
+        /// <param name="dimensions">Dimensions that the label should use to layout it's text.</param>`
+        /// <param name="labelFormat">Label format <see cref="CocosSharp.CCLabelFormat"/>.</param>`
+        public CCLabel(string str, string fntFile, float size, CocosSharp.CCSize dimensions, CocosSharp.CCLabelFormat labelFormat) { }`
 
-        `/// <summary>`
-        `/// Initializes a new instance of the <see cref="CocosSharp.CCLabel"/> class.`
-        `/// </summary>`
-        `/// <param name="str">Initial text of the label.</param>`
-        `/// <param name="fntFile">Font definition file to use.</param>`
-        `/// <param name="dimensions">Dimensions that the label should use to layout it's text.</param>`
-        `/// <param name="labelFormat">Label format <see cref="CocosSharp.CCLabelFormat"/>.</param>`
-        `/// <param name="imageOffset">Image offset.</param>`
-        `/// <param name="texture">Texture atlas to be used.</param>`
-        `public CCLabel(string str, string fntFile, float size, CocosSharp.CCSize dimensions, CocosSharp.CCLabelFormat labelFormat, CocosSharp.CCPoint imageOffset, CocosSharp.CCTexture2D texture) { }`
+        /// <summary>`
+        /// Initializes a new instance of the <see cref="CocosSharp.CCLabel"/> class.`
+        /// </summary>`
+        /// <param name="str">Initial text of the label.</param>`
+        /// <param name="fntFile">Font definition file to use.</param>`
+        /// <param name="dimensions">Dimensions that the label should use to layout it's text.</param>`
+        /// <param name="labelFormat">Label format <see cref="CocosSharp.CCLabelFormat"/>.</param>`
+        /// <param name="imageOffset">Image offset.</param>`
+        /// <param name="texture">Texture atlas to be used.</param>`
+        public CCLabel(string str, string fntFile, float size, CocosSharp.CCSize dimensions, CocosSharp.CCLabelFormat labelFormat, CocosSharp.CCPoint imageOffset, CocosSharp.CCTexture2D texture) { }`
 
-        `/// <summary>`
-        `/// Initializes a new instance of the <see cref="CocosSharp.CCLabel"/> class.`
-        `/// </summary>`
-        `/// <param name="str">Initial text of the label.</param>`
-        `/// <param name="fntFile">Font definition file to use.</param>`
-        `/// <param name="size">Font point size.</param>`
-        `/// <param name="alignment">Horizontal Alignment of the text.</param>`
-        `public CCLabel(string str, string fntFile, float size, CocosSharp.CCTextAlignment alignment) { }`
+        /// <summary>`
+        /// Initializes a new instance of the <see cref="CocosSharp.CCLabel"/> class.`
+        /// </summary>`
+        /// <param name="str">Initial text of the label.</param>`
+        /// <param name="fntFile">Font definition file to use.</param>`
+        /// <param name="size">Font point size.</param>`
+        /// <param name="alignment">Horizontal Alignment of the text.</param>`
+        public CCLabel(string str, string fntFile, float size, CocosSharp.CCTextAlignment alignment) { }`
 
-        `/// <summary>`
-        `/// Initializes a new instance of the <see cref="CocosSharp.CCLabel"/> class.`
-        `/// </summary>`
-        `/// <param name="str">Initial text of the label.</param>`
-        `/// <param name="fntFile">Font definition file to use.</param>`
-        `/// <param name="size">Font point size.</param>`
-        `/// <param name="alignment">Horizontal Alignment of the text.</param>`
-        `/// <param name="imageOffset">Image offset.</param>`
-        `public CCLabel(string str, string fntFile, float size, CocosSharp.CCTextAlignment alignment, CocosSharp.CCPoint imageOffset) { }`
+        /// <summary>`
+        /// Initializes a new instance of the <see cref="CocosSharp.CCLabel"/> class.`
+        /// </summary>`
+        /// <param name="str">Initial text of the label.</param>`
+        /// <param name="fntFile">Font definition file to use.</param>`
+        /// <param name="size">Font point size.</param>`
+        /// <param name="alignment">Horizontal Alignment of the text.</param>`
+        /// <param name="imageOffset">Image offset.</param>`
+        public CCLabel(string str, string fntFile, float size, CocosSharp.CCTextAlignment alignment, CocosSharp.CCPoint imageOffset) { }`
 
-        `/// <summary>`
-        `/// Initializes a new instance of the <see cref="CocosSharp.CCLabel"/> class.`
-        `/// </summary>`
-        `/// <param name="str">Initial text of the label.</param>`
-        `/// <param name="fntFile">Font definition file to use.</param>`
-        `/// <param name="size">Font point size.</param>`
-        `/// <param name="alignment">Horizontal Alignment of the text.</param>`
-        `/// <param name="imageOffset">Image offset.</param>`
-        `/// <param name="texture">Texture Atlas to be used.</param>`
-        `public CCLabel(string str, string fntFile, float size, CocosSharp.CCTextAlignment alignment, CocosSharp.CCPoint imageOffset, CocosSharp.CCTexture2D texture) { }`
+        /// <summary>`
+        /// Initializes a new instance of the <see cref="CocosSharp.CCLabel"/> class.`
+        /// </summary>`
+        /// <param name="str">Initial text of the label.</param>`
+        /// <param name="fntFile">Font definition file to use.</param>`
+        /// <param name="size">Font point size.</param>`
+        /// <param name="alignment">Horizontal Alignment of the text.</param>`
+        /// <param name="imageOffset">Image offset.</param>`
+        /// <param name="texture">Texture Atlas to be used.</param>`
+        public CCLabel(string str, string fntFile, float size, CocosSharp.CCTextAlignment alignment, CocosSharp.CCPoint imageOffset, CocosSharp.CCTexture2D texture) { }`
 
-        `/// <summary>`
-        `/// Initializes a new instance of the <see cref="CocosSharp.CCLabel"/> class.`
-        `/// </summary>`
-        `/// <param name="str">Initial text of the label.</param>`
-        `/// <param name="fntFile">Font definition file to use.</param>`
-        `/// <param name="size">Font point size.</param>`
-        `/// <param name="hAlignment">Horizontal Alignment of the text.</param>`
-        `/// <param name="vAlignment">Vertical alignment.</param>`
-        `/// <param name="imageOffset">Image offset.</param>`
-        `/// <param name="texture">Texture Atlas to be used.</param>`
-        `public CCLabel(string str, string fntFile, float size, CocosSharp.CCTextAlignment hAlignment, CocosSharp.CCVerticalTextAlignment vAlignment, CocosSharp.CCPoint imageOffset, CocosSharp.CCTexture2D texture) { }`
+        /// <summary>`
+        /// Initializes a new instance of the <see cref="CocosSharp.CCLabel"/> class.`
+        /// </summary>`
+        /// <param name="str">Initial text of the label.</param>`
+        /// <param name="fntFile">Font definition file to use.</param>`
+        /// <param name="size">Font point size.</param>`
+        /// <param name="hAlignment">Horizontal Alignment of the text.</param>`
+        /// <param name="vAlignment">Vertical alignment.</param>`
+        /// <param name="imageOffset">Image offset.</param>
+        /// <param name="texture">Texture Atlas to be used.</param>
+        public CCLabel(string str, string fntFile, float size, CocosSharp.CCTextAlignment hAlignment, CocosSharp.CCVerticalTextAlignment vAlignment, CocosSharp.CCPoint imageOffset, CocosSharp.CCTexture2D texture) { }
+`
 
 
 
