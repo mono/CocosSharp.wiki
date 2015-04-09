@@ -14,7 +14,7 @@ As of version v1.4.0.0 this label unifies the `CCLabelTtf` and `CCLabelBMFont` l
 
 This label type allows for the use of Bitmap fonts, SpriteFonts and when a SystemFont is specified as the label type will use the platforms native graphics routines to draw and layout an image sprite.
 
-Due to the inconsistencies of how all the different label types worked we have tried to unify all of the labels into one object CCLabel that provides as consistent an interface and functionality as possible.
+Due to the inconsistencies of how all the different label types worked we have tried to unify all of the labels into one object `CCLabel` that provides as consistent an interface and functionality as possible.
 
 The new unified label now sports a whole new set of constructors:
 
@@ -169,11 +169,11 @@ The new unified label now sports a whole new set of constructors:
 
 As you will notice there is a new parameter type that can be passed which is a `CCLabelFormat`.  The `CCLabelFormat` specifies the type of label to create:
 
-        Unknown - Default type and when encountered will try to determine the label type automatically.
-        SpriteFont - Specifies that that label that will be created will use a SpriteFont definition.
-        BitmapFont - Specifies that that label that will be created will use a Bitmap Font definition.
-        CharacterMap - Not implemented at this time
-        SystemFont - Specifies that that label that will be created will use a System defined font or .ttf that is included as content of the project.
+* Unknown - Default type and when encountered will try to determine the label type automatically.
+* SpriteFont - Specifies that that label that will be created will use a SpriteFont definition.
+* BitmapFont - Specifies that that label that will be created will use a Bitmap Font definition.
+* CharacterMap - Not implemented at this time
+* SystemFont - Specifies that that label that will be created will use a System defined font or .ttf that is included as content of the project.
 
 The `CCLabelFormat` also has some predefined static definitions that can be used:
 * CCLabelFormat.SpriteFont
