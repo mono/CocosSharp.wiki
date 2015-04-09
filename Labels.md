@@ -208,6 +208,23 @@ Example use of creating a `CCLabelFormat` with specific attributes that can be p
     label1 = new CCLabel("Hello SpriteFont", "fonts/arial", 26, centeredLabelFormat);
 
 
+Creating a `CCLabel` that uses a SpriteFont uses a naming convention of "Font Name" plus the "Font Size" so the resource name would need to be "arial-26.xnb" to find the correct one.  
+
+Example being:
+
+    // CCLabel Sprite Font that will look for SpriteFont1-26.xnb spritefont resource.
+    label1 = new CCLabel("Hello SpriteFont", "fonts/SpriteFont1", 26, CCLabelFormat.SpriteFont);
+
+The previous would look for a resource named "SpriteFont1-26.xnb" in the Content's "fonts" directory.
+
+If the developer does not want to use this naming convention we now support passing a zero as the font size and it will not longer try to load an asset of the name "SpriteFont1-0.xnb" but will look for "SpriteFont1.xnb" in the Content's "fonts" directory.
+
+Example:
+
+    // CCLabel Sprite Font that will look for SpriteFont1.xnb spritefont resource.
+    label1 = new CCLabel("Hello SpriteFont", "fonts/SpriteFont1", 0, CCLabelFormat.SpriteFont);
+
+
 ----
 
 **Pros**
