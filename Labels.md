@@ -219,12 +219,13 @@ Example use of creating a `CCLabelFormat` with specific attributes that can be p
 * Bitmap and SpriteFont fonts support the specifying of custom LineHeight and AdditionalKernings.
 
 **Cons**
-----
+
 * Developer has to be careful because not all fonts exist on all platforms when using System Fonts.  To have a consistent look and feel to your labels it is always better to use a Bitmap or SpriteFont font.
 * Developer has to be careful when using System Fonts as the native drawing routines of each platform does and will create fonts differently.  This includes sizes as well so be fore warned.
 * If the developer decides to use a .TTF it will also need to be delivered along with the application and may have copyrights associated with them.
 * System fonts are **NOT** supported on **Windows Phone** at this time.
 
+---
 **- Screen shot here**
 
 ---
