@@ -1,8 +1,8 @@
-Labels are a way for the developer to present text to the user.
+Labels are used by the developer to present text to the user.
 
 **- Screen shot here**
 
-CocosSharp contains 4 types of Labels that can be used.
+CocosSharp contains 4 types of Labels that can be used.  (As of v1.4.0.0 CCLabelBMFont and CCLabelTtf are obsolete and replaced by CCLabel.)
 
 # CCLabelAtlas
 This type of label uses a character map atlas to display it's text.  The advantages of using this type of label is that it is fast but is not very flexible.  This label has been superseded by CCLabelBMFont and is mostly used to maintain backwards compatibility.  For instance CCStats.cs, for displaying the statistics, uses a CCLabelAtlas with an embedded image file.
@@ -14,10 +14,9 @@ As of version v1.4.0.0 this label unifies the CCLabelTtf and CCLabelBMFont label
 
 This label type allows for the use of Bitmap fonts, SpriteFonts and when a SystemFont is specified as the label type will use the platforms native graphics routines to draw and layout an image sprite.
 
-Due to the inconsistencies of how all the different label types worked we have tried to unify all of the labels into one object CCLabel that provides as consistent an interface as possible.
+Due to the inconsistencies of how all the different label types worked we have tried to unify all of the labels into one object CCLabel that provides as consistent an interface and functionality as possible.
 
 The new unified label now sports a whole new set of constructors:
-
 
 
         /// <summary>
@@ -168,10 +167,33 @@ The new unified label now sports a whole new set of constructors:
         /// <param name="texture">Texture Atlas to be used.</param>
         public CCLabel(string str, string fntFile, float size, CocosSharp.CCTextAlignment hAlignment, CocosSharp.CCVerticalTextAlignment vAlignment, CocosSharp.CCPoint imageOffset, CocosSharp.CCTexture2D texture) { }
 
+As you will notice there is a new parameter type that can be passed which is a CCLabelFormat.  The CCLabelFormat specifies the type of label to create:
 
+        Unknown - Default type and when encountered will try to determine the label type automatically.
+        SpriteFont - Specifies that that label that will be created will use a SpriteFont definition.
+        BitmapFont - Specifies that that label that will be created will use a Bitmap Font definition.
+        CharacterMap - Not implemented at this time
+        SystemFont - Specifies that that label that will be created will use a System defined font or .ttf that is included as content of the project.
 
+The CCLabelFormat also has some predefined static definitions that can be used:
+* CCLabelFormat.SpriteFont
+* CCLabelFormat.BitmapFont
+* CCLabelFormat.SystemFont
 
-A .ttf font can be used as well by including it with the application.  
+An example of using the CCLabelFormat is as follow:
+
+    // CCLabel Sprite Font
+    label1 = new CCLabel("Hello SpriteFont", "fonts/arial", 26, CCLabelFormat.SpriteFont);
+
+    // CCLabel Bitmap Font - No need to pass a CCLabelFormat because the default for this constructor is BitmapFont
+    label1 = new CCLabel("Hello Bitmap Font", "fonts/bitmapFontTest3.fnt");
+
+    // CCLabel using the system font Arial
+    label1 = new CCLabel("Hello System Font", "Arial", 20, CCLabelFormat.SystemFont);
+
+    // CCLabel using the MorrisRoman-Black.ttf font included as content in the fonts folder
+    label1 = new CCLabel(text, "fonts/MorrisRoman-Black.ttf", size, CCLabelFormat.SystemFont)
+
 
 * The bitmap (image) can be customized with graphics editors.
 * The label can be updated without penalty.  Internally the label uses a SpriteBatchNode so changing the text is just a matter of making the specific image of the character visible or not.
