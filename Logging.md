@@ -5,7 +5,7 @@ CocosSharp's implementation of logging uses `System.Diagnostics.Debug.WriteLine`
 
 Another advantage of using `System.Diagnostics.Debug.WriteLine` is that it is automatically conditioned to be compiled between `Debug` and `Release` compiles.
 
-The problem for developers is that the NuGet packages that are released for CocosSharp are compiled using Release so developers will never see the internal messages that output by CocosSharp.
+The problem for developers is that the NuGet packages that are released for CocosSharp are compiled using Release so developers will never see the internal messages that are output by CocosSharp.
 
 To allow developers to obtain these messages we have implemented a delegate within our CCLog class that allows them to provide their own implementation if they feel the need.  This way they can control how messages are output themselves.
 
