@@ -18,6 +18,8 @@ These are the packages available:
 
 [CocosSharp WP8](https://www.nuget.org/packages/CocosSharp.WindowsPhone8/)
 
+[CocosSharp Windows Phone 8.1](https://www.nuget.org/packages/CocosSharp.WindowsPhone81/)
+
 [CocosSharp DX](https://www.nuget.org/packages/CocosSharp.WindowsDX/)
 
 [CocosSharp Windows RT](https://www.nuget.org/packages/CocosSharp.Windows8/1.0.0)
@@ -44,6 +46,7 @@ Currently this mean choosing one of the Windows backends or the Mac.   In the fo
 * iOS
 * Android
 * WP8
+* WP8.1
 
 [CocosSharp PCL GL](https://www.nuget.org/packages/CocosSharp.PCL.Shared.GL/)
 * PCL
@@ -51,6 +54,7 @@ Currently this mean choosing one of the Windows backends or the Mac.   In the fo
 * iOS
 * Android
 * WP8
+* WP8.1
 
 [CocosSharp PCL XNA](https://www.nuget.org/packages/CocosSharp.PCL.Shared.XNA/)
 * PCL
@@ -58,3 +62,4 @@ Currently this mean choosing one of the Windows backends or the Mac.   In the fo
 * iOS
 * Android
 * WP8
+* WP8.1
