@@ -224,6 +224,54 @@ Example:
     // CCLabel Sprite Font that will look for SpriteFont1.xnb spritefont resource.
     label1 = new CCLabel("Hello SpriteFont", "fonts/SpriteFont1", 0, CCLabelFormat.SpriteFont);
 
+----
+
+The Unified Label also allows the developer to access individual characters of the labels `Text` field.  **Note** that this only works for `Bitmap `and `SpriteFont `labels for now.
+
+To access individual characters use the label's Indexer as follows:
+
+			label = new CCLabel("Bitmap Font Atlas", "fonts/bitmapFontTest.fnt");
+            AddChild(label);
+
+			label.AnchorPoint = CCPoint.AnchorMiddle;
+
+
+			var BChar = label[0];
+			var FChar = label[7];
+			var AChar = label[12];
+
+
+			var rotate = new CCRotateBy (2, 360);
+			var rot_4ever = new CCRepeatForever (rotate);
+
+			var scale = new CCScaleBy(2, 1.5f);
+			var scale_back = scale.Reverse();
+			var scale_seq = new CCSequence(scale, scale_back);
+			var scale_4ever = new CCRepeatForever (scale_seq);
+
+            var jump = new CCJumpBy (0.5f, new CCPoint(), 60, 1);
+            var jump_4ever = new CCRepeatForever (jump);
+
+			var fade_out = new CCFadeOut  (1);
+			var fade_in = new CCFadeIn  (1);
+			var seq = new CCSequence(fade_out, fade_in);
+			var fade_4ever = new CCRepeatForever (seq);
+
+            BChar.RunAction(rot_4ever);
+            BChar.RunAction(scale_4ever);
+            FChar.RunAction(jump_4ever);
+			AChar.RunAction(fade_4ever);
+
+A complete program can be found in CocosSharp's test suite [Using fonts as Sprite objects](https://github.com/mono/CocosSharp/blob/master/tests/tests/classes/tests/LabelTestNew/LabelFNTSpriteActions.cs).
+
+Limitations and differences from previous label types are:
+
+* Can not add children to the CCLabel
+* Use the CCLabel's Indexer property instead of relying on the label's `Children`.  See example above.
+
+The reason for the above mentioned limitations and differences is that we now have multiple label types unified into one and all trying to provide the same functionality. In the old label types for example `CCLabelBMFont` all children were sprites and using a `CCSpriteBatchNode`.  The Unified Label no longer uses a `CCSpriteBatchNode`, instead opting to handle this internally allowing it to save on the memory of the sprites as well as the memory and processing used by `CCSpriteBatchNode`. 
+
+The only time that a sprite is now created is when it is specifically asked for i.e. by accessing it via the this[] Indexer. For example if the third character of a string is asked for then a sprite and associated memory will only be created for that one character. This allows developers that do not need this capability to not have that extra little memory allocated that a sprite uses. Nor the extra processing that is needed to coordinate the changes to the sprites. Once the sprite is asked for, it will be available to the Children of the CCLabel.
 
 ----
 
