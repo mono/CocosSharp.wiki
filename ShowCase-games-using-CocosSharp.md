@@ -9,4 +9,4 @@ If you would like to have your application or game showcased here please tell us
 
 * [Sir Lance and Hop]( http://forums.xamarin.com/discussion/38560/sir-lance-and-hop-new-cocossharp-based-game-released) - forum announcement post with link information. [Sir Lance and Hop - Game app site](https://sirlanceandhop.wordpress.com/)
 
-* [GoneBananas 2](http://forums.xamarin.com/discussion/38152/gone-bananas-2) which features Apple iWatch support.
+* [GoneBananas 2](http://forums.xamarin.com/discussion/38152/gone-bananas-2) which features Apple iWatch support.  Source code for GoneBanans 2 can be found in our samples [here](https://github.com/mono/cocos-sharp-samples/tree/master/GoneBananas2) including the iWatch source as well.
