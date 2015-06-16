@@ -9,7 +9,7 @@ http://forums.xamarin.com/categories/cocossharp
 The project is  developed on GitHub:
 http://github.com/mono/CocosSharp
 
-We have a chat room at xamarinchat.slack.com on the channel #cocossharp
+We have a chat room at http://xamarinchat.slack.com on the channel #cocossharp
 
 # In Depth
 
