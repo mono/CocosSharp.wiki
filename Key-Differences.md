@@ -63,18 +63,18 @@ We have sanitized the hierarchy in CocosSharp to allow for future expansion into
 In the original Cocos2D family of APIs this is the hierarchy:
 
 * CCApplication (with singleton SharedApplication)
-** Initializes game
-** Handles input events
+  * Initializes game
+  * Handles input events
 * CCDirector (with singleton SharedDirector)
-** Handles window rendering
-** Maintains stack of CCScene objects
+  * Handles window rendering
+  * Maintains stack of CCScene objects
 * CCScene (sparse class, almost identical to CCNode)
-** Role not well defined
+  * Role not well defined
 * CCLayer (very similar to CCNode)
-** Introduces clipping when rendering
+  * Introduces clipping when rendering
 * CCNode (base class for rendering an object)
-** Camera is optional
-** Camera is local, relative to the node's center
+  * Camera is optional
+  * Camera is local, relative to the node's center
 
 In the CocosSharp model, we broke away from this design, mostly to eliminate the need for the global SharedDirector and SharedApplication, to allow for CocosSharp content to exist in multiple windows (for example a desktop application) or to display different content on different UIScreens.
 
