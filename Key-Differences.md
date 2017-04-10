@@ -254,4 +254,4 @@ See the section on [Labels](https://github.com/mono/CocosSharp/wiki/Labels)
 
 # Licensing
 
-CocosSharp is licensed under the MIT license terms, in a similar spirit to cocos2d for Objective-C and Cocos-2D with C++.   Cocos2D-XNA has switched from the MIT license to the Affero GPL license.
+CocosSharp is licensed under the MIT license terms, in a similar spirit to cocos2d for Objective-C and Cocos2d-x with C++.   Cocos2D-XNA has switched from the MIT license to the Affero GPL license.
