@@ -1,4 +1,17 @@
-In CocosSharp we can display certain statistics to the developer so that they can monitor the resources as their game development advances.  To turn this on you can access the DisplayStats from the CCWindow of your ApplicationDelegate.
+In CocosSharp we can display certain statistics to the developer so that they can monitor the resources as their game development advances.
+
+### Since 1.7
+To turn this on you can access the `Stats` property of your `CCGameView` and set it's `Enabled` property.
+
+    public static void LoadGame(object sender, EventArgs e)
+    {
+        CCGameView gameView = sender as CCGameView;
+        
+        gameView.Stats.Enabled = true;
+    }
+
+### Prior to 1.7
+To turn this on you can access the DisplayStats from the CCWindow of your ApplicationDelegate.
 
     public override void ApplicationDidFinishLaunching(CCApplication application, CCWindow mainWindow)
     {
@@ -7,7 +20,7 @@ In CocosSharp we can display certain statistics to the developer so that they ca
 
 **- Sample screen shot needed**
 
-The meaning of the values:
+## The meaning of the values
 
 > *  5623459 -- memory consumption in bytes
 > *  3       -- garbage collection counter (always 0 when in iOS simulator, see **Note** below)
